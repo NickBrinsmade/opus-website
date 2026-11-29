@@ -14,6 +14,7 @@ const year = new Date().getFullYear();
       <p class="eyebrow">Guides</p>
       <ul>
         {Object.entries(CATEGORIES).map(([k, v]) => <li><a href={url(`/guides/#${k}`)}>{v}</a></li>)}
+        <li><a href={url('/where-to-see/')}>Where to see the great artists</a></li>
         <li><a href={url('/guides/')}>All guides</a></li>
       </ul>
     </div>

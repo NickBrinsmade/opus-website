@@ -66,6 +66,7 @@ if (d.faq.length) jsonLd.push({
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href={url('/')}>Home</a><span>/</span><a href={url('/guides/')}>Guides</a><span>/</span><a href={url(`/guides/#${d.category}`)}>{CATEGORIES[d.category]}</a>
       </nav>
+      {guide.id.startsWith('where-to-see-') && <p class="series-tag">Part of <a href={url('/where-to-see/')}>Where to see the great artists</a></p>}
       <h1 class="display">{d.title}</h1>
       <p class="dek">{d.dek}</p>
       <p class="byline">
@@ -159,4 +160,6 @@ if (d.faq.length) jsonLd.push({
 
   @media (max-width: 1100px) { .layout { grid-template-columns: minmax(0, var(--measure)); justify-content: center; } .toc { display: none; } }
   @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } .prose { font-size: 18px; } }
+  .series-tag { margin: 0 0 6px; font: 500 14px/1.4 var(--sans); color: var(--ink-3); }
+  .series-tag a { color: inherit; text-decoration: underline; }
 </style>

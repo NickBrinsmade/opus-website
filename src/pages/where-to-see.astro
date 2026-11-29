@@ -1,0 +1,132 @@
+---
+// Hub for the "Where to see [artist]" series. Lists every published guide
+// whose slug starts with where-to-see-, and builds a city index from the
+// curated data in src/data/where-to-see/*.json. New guides appear here
+// automatically.
+import Base from '../layouts/Base.astro';
+import InlineCta from '../components/InlineCta.astro';
+import { allGuides } from '../lib/guides';
+import { url } from '../lib/site';
+
+interface Museum { name: string; works: { title: string }[] }
+interface City { city: string; country: string; museums: Museum[] }
+interface Data { artist: string; cities: City[] }
+const files = import.meta.glob<Data>('../data/where-to-see/*.json', { eager: true, import: 'default' });
+const dataFor = (key: string) => files[`../data/where-to-see/${key}.json`];
+
+// Guides without a data file, or whose data key differs from the slug.
+const OVERRIDES: Record<string, { artist: string; start: string; museum: string }> = {
+  'where-to-see-hokusai-great-wave': { artist: 'Hokusai (The Great Wave)', start: 'Tokyo', museum: 'Sumida Hokusai Museum' },
+};
+
+const DATA_KEYS: Record<string, string> = { 'leonardo-da-vinci': 'leonardo' };
+
+const guides = (await allGuides()).filter((g) => g.id.startsWith('where-to-see-'));
+const rows = guides.map((g) => {
+  const key = g.id.replace(/^where-to-see-/, '').replace(/-paintings$/, '');
+  const data = dataFor(DATA_KEYS[key] ?? key);
+  const o = OVERRIDES[g.id];
+  const first = data?.cities[0];
+  return {
+    id: g.id,
+    artist: o?.artist ?? data?.artist ?? g.data.title,
+    start: o?.start ?? first?.city ?? '',
+    museum: o?.museum ?? first?.museums[0]?.name ?? '',
+    cities: data?.cities ?? [],
+  };
+}).sort((a, b) => a.artist.localeCompare(b.artist));
+
+// City index: split combined headings ("Munich and Darmstadt"), skip regional ones.
+const byCity = new Map<string, Set<string>>();
+for (const r of rows) {
+  for (const c of r.cities) {
+    if (/^(Elsewhere|The |South of|Private)/.test(c.city) || ['Germany', 'Italy', 'United States'].includes(c.city) || c.city === c.country) continue;
+    for (const name of c.city.replace('Washington, D.C.', 'Washington').split(/,\s*| and /)) {
+      if (!byCity.has(name)) byCity.set(name, new Set());
+      byCity.get(name)!.add(r.id);
+    }
+  }
+}
+const nameOf = Object.fromEntries(rows.map((r) => [r.id, r.artist.replace(/ \(.*\)$/, '')]));
+const cities = [...byCity.entries()]
+  .filter(([, ids]) => ids.size >= 3)
+  .sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]));
+
+const title = 'Where to See the Great Artists’ Paintings: Every Guide, by Artist and City';
+const description = 'Where the great painters’ works hang today, artist by artist and city by city: Vermeer, Van Gogh, Monet, Caravaggio, Rembrandt, Klimt, Picasso, Munch and more.';
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Where to see the great artists',
+  itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(url(`/guides/${r.id}/`), Astro.site).href, name: r.artist })),
+};
+---
+<Base title={title} description={description} jsonLd={[itemList]}>
+  <header class="head wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/')}>Home</a><span>/</span><a href={url('/guides/')}>Guides</a></nav>
+    <p class="eyebrow">Series</p>
+    <h1 class="display">Where to see the great artists</h1>
+    <p class="lede">Where each painter’s work hangs today, checked against museum data and curated by hand: forgeries, copies, lost works and old owners removed. Pick an artist, or a city you’re visiting.</p>
+  </header>
+
+  <section class="wrap block" aria-labelledby="by-artist">
+    <h2 id="by-artist" class="display">By artist</h2>
+    <table class="artists">
+      <thead><tr><th scope="col">Artist</th><th scope="col">Start in</th><th scope="col">The essential museum</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row"><a href={url(`/guides/${r.id}/`)}>Where to see {r.artist}</a></th>
+            <td>{r.start}</td>
+            <td>{r.museum}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  {cities.length > 0 && (
+    <section class="wrap block" aria-labelledby="by-city">
+      <h2 id="by-city" class="display">By city</h2>
+      <p class="note">Cities where you can see at least three of these artists.</p>
+      <dl class="cities">
+        {cities.map(([city, ids]) => (
+          <div>
+            <dt>{city} <span class="n">{ids.size}</span></dt>
+            <dd>{[...ids].sort((a, b) => nameOf[a].localeCompare(nameOf[b])).map((id, i) => (<>{i > 0 && ', '}<a href={url(`/guides/${id}/`)}>{nameOf[id]}</a></>))}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+
+  <div class="measure">
+    <InlineCta placement="where-to-see-hub" heading="Find the masterpieces wherever you are" body="Opus shows you the masterpieces in the museums near you, tells you what you’re looking at from a photo, and lets you save the works you want to see. We’re inviting testers now." />
+  </div>
+</Base>
+<style>
+  .head { padding-top: 56px; padding-bottom: 8px; }
+  .crumbs { font: 500 14px/1 var(--sans); color: var(--ink-3); display: flex; gap: 8px; margin-bottom: 20px; }
+  .crumbs a { color: inherit; }
+  h1 { font-size: clamp(40px, 6.5vw, 70px); margin: 10px 0 14px; }
+  .lede { font-size: 19px; color: var(--ink-2); max-width: 38em; margin: 0; }
+  .block { padding-top: 44px; }
+  .block h2 { font-size: 30px; margin: 0 0 16px; }
+  .artists { width: 100%; border-collapse: collapse; font-size: 17px; }
+  .artists th, .artists td { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .artists thead th { font: 600 13px/1.2 var(--sans); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-3); }
+  .artists tbody th { font-weight: 600; }
+  .artists td { color: var(--ink-2); }
+  .note { color: var(--ink-3); margin: -6px 0 16px; }
+  .cities { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 40px; margin: 0; }
+  .cities div { border-top: 1px solid var(--rule); padding: 12px 0; }
+  .cities dt { font: 600 17px/1.4 var(--sans); }
+  .cities dd { margin: 4px 0 0; color: var(--ink-2); font-size: 16px; }
+  .n { font: 600 12px/1 var(--sans); color: var(--ink-2); border: 1px solid var(--rule); border-radius: 999px; padding: 3px 8px; margin-left: 6px; }
+  @media (max-width: 700px) {
+    .cities { grid-template-columns: 1fr; }
+    .artists thead { display: none; }
+    .artists tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+    .artists th, .artists td { display: block; border: 0; padding: 2px 0; }
+  }
+</style>
