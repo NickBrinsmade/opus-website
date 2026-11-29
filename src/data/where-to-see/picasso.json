@@ -1,0 +1,304 @@
+{
+ "artist": "Pablo Picasso",
+ "checked": "2026-11-29",
+ "complete": false,
+ "cities": [
+  {
+   "city": "Madrid",
+   "country": "Spain",
+   "museums": [
+    {
+     "name": "Museo Reina Sofía",
+     "url": "https://www.museoreinasofia.es/en",
+     "works": [
+      {
+       "title": "Guernica",
+       "year": "1937",
+       "note": "Second floor, Room 206, with the studies he made for it."
+      },
+      {
+       "title": "Woman in Blue",
+       "year": "1901"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Barcelona",
+   "country": "Spain",
+   "museums": [
+    {
+     "name": "Museu Picasso",
+     "url": "https://museupicassobcn.cat/en",
+     "note": "In five medieval palaces on Carrer de Montcada.",
+     "works": [
+      {
+       "title": "Science and Charity",
+       "year": "1897",
+       "note": "Painted at 15."
+      },
+      {
+       "title": "The First Communion",
+       "year": "1896"
+      },
+      {
+       "title": "Las Meninas series",
+       "year": "1957",
+       "note": "58 variations on Velázquez, which Picasso gave to the museum in 1968."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Málaga",
+   "country": "Spain",
+   "museums": [
+    {
+     "name": "Museo Picasso Málaga",
+     "url": "https://www.museopicassomalaga.org/en",
+     "note": "In the city where he was born.",
+     "works": [
+      {
+       "title": "Works from every period, given by his family"
+      }
+     ]
+    },
+    {
+     "name": "Casa Natal Picasso",
+     "url": "https://fundacionpicasso.malaga.eu/en/",
+     "note": "His birthplace on Plaza de la Merced.",
+     "works": [
+      {
+       "title": "Family objects, drawings and prints"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Paris",
+   "country": "France",
+   "museums": [
+    {
+     "name": "Musée national Picasso-Paris",
+     "url": "https://www.museepicassoparis.fr/en",
+     "countLabel": "the largest Picasso collection anywhere, from his own estate",
+     "note": "In the Hôtel Salé in the Marais.",
+     "works": [
+      {
+       "title": "Self-Portrait",
+       "year": "1901"
+      },
+      {
+       "title": "The Death of Casagemas",
+       "year": "1901"
+      },
+      {
+       "title": "Massacre in Korea",
+       "year": "1951"
+      },
+      {
+       "title": "Paintings from every period, including those he kept for himself"
+      }
+     ]
+    },
+    {
+     "name": "Centre Pompidou",
+     "url": "https://www.centrepompidou.fr/en/",
+     "note": "The building is closed for renovation until 2030; works are lent elsewhere meanwhile.",
+     "works": [
+      {
+       "title": "Cubist and later works",
+       "tag": "limited"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "South of France",
+   "country": "France",
+   "museums": [
+    {
+     "name": "Musée Picasso, Antibes",
+     "url": "https://www.antibes-juanlespins.com/culture/musee-picasso",
+     "note": "In the Château Grimaldi, where he worked in 1946.",
+     "works": [
+      {
+       "title": "La Joie de vivre",
+       "year": "1946"
+      }
+     ]
+    },
+    {
+     "name": "Musée national Picasso La Guerre et la Paix, Vallauris",
+     "url": "https://musees-nationaux-alpesmaritimes.fr/picasso/en/",
+     "works": [
+      {
+       "title": "War and Peace",
+       "year": "1952–54",
+       "note": "Murals covering a vaulted chapel."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "New York",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "Museum of Modern Art",
+     "url": "https://www.moma.org/",
+     "works": [
+      {
+       "title": "Les Demoiselles d’Avignon",
+       "year": "1907"
+      },
+      {
+       "title": "Girl before a Mirror",
+       "year": "1932"
+      },
+      {
+       "title": "Boy Leading a Horse",
+       "year": "1905–06"
+      },
+      {
+       "title": "Three Musicians",
+       "year": "1921"
+      }
+     ]
+    },
+    {
+     "name": "The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/",
+     "works": [
+      {
+       "title": "Gertrude Stein",
+       "year": "1905–06"
+      },
+      {
+       "title": "The Actor",
+       "year": "1904–05"
+      },
+      {
+       "title": "Cubist works from the Leonard A. Lauder collection",
+       "year": "1909–14"
+      }
+     ]
+    },
+    {
+     "name": "Solomon R. Guggenheim Museum",
+     "url": "https://www.guggenheim.org/",
+     "works": [
+      {
+       "title": "Woman Ironing",
+       "year": "1904"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Chicago, Cleveland and Washington",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "Art Institute of Chicago",
+     "url": "https://www.artic.edu/",
+     "works": [
+      {
+       "title": "The Old Guitarist",
+       "year": "1903–04"
+      }
+     ]
+    },
+    {
+     "name": "Cleveland Museum of Art",
+     "url": "https://www.clevelandart.org/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "La Vie",
+       "year": "1903"
+      }
+     ]
+    },
+    {
+     "name": "National Gallery of Art, Washington",
+     "url": "https://www.nga.gov/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Family of Saltimbanques",
+       "year": "1905"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "London",
+   "country": "UK",
+   "museums": [
+    {
+     "name": "Tate Modern",
+     "url": "https://www.tate.org.uk/visit/tate-modern",
+     "note": "Free entry; check what’s on display.",
+     "works": [
+      {
+       "title": "Weeping Woman",
+       "year": "1937"
+      },
+      {
+       "title": "The Three Dancers",
+       "year": "1925"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Berlin, Lucerne and Basel",
+   "country": "Germany and Switzerland",
+   "museums": [
+    {
+     "name": "Museum Berggruen, Berlin",
+     "url": "https://www.smb.museum/en/museums-institutions/museum-berggruen/",
+     "works": [
+      {
+       "title": "Works from every period",
+       "note": "Closed for renovation since September 2022; check whether it has reopened.",
+       "tag": "limited"
+      }
+     ]
+    },
+    {
+     "name": "Sammlung Rosengart, Lucerne",
+     "url": "https://www.rosengart.ch/en/",
+     "works": [
+      {
+       "title": "Late paintings and works on paper"
+      }
+     ]
+    },
+    {
+     "name": "Kunstmuseum Basel",
+     "url": "https://kunstmuseumbasel.ch/en",
+     "works": [
+      {
+       "title": "Two Brothers",
+       "year": "1906"
+      },
+      {
+       "title": "Seated Harlequin",
+       "year": "1923"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

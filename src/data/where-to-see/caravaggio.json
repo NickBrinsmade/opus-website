@@ -52,7 +52,7 @@
       { "name": "Pinacoteca di Brera", "url": "https://pinacotecabrera.org/en/", "works": [
         { "title": "Supper at Emmaus", "year": "1606" } ] } ] },
     { "city": "Valletta", "country": "Malta", "museums": [
-      { "name": "St John’s Co-Cathedral", "url": "https://www.stjohnscocathedral.com/", "works": [
+      { "name": "St John’s Co-Cathedral", "url": "https://www.stjohnscocathedral.com/", "note": "Both hang in the Oratory. Open Monday to Saturday; closed Sundays and public holidays.", "works": [
         { "title": "The Beheading of Saint John the Baptist", "year": "1608", "note": "His largest painting, and the only one he signed." },
         { "title": "Saint Jerome Writing", "year": "1607–08" } ] } ] },
     { "city": "Messina and Syracuse", "country": "Sicily", "museums": [

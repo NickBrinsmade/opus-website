@@ -1,0 +1,219 @@
+{
+ "artist": "Edvard Munch",
+ "checked": "2026-11-29",
+ "complete": false,
+ "cities": [
+  {
+   "city": "Oslo",
+   "country": "Norway",
+   "museums": [
+    {
+     "name": "MUNCH",
+     "url": "https://www.munchmuseet.no/en/",
+     "countLabel": "about 1,100 paintings, left to the city by Munch",
+     "note": "The museum on the harbour at Bjørvika. It owns three versions of The Scream (a painting, a drawing and a print) and shows one at a time, rotating them during the day.",
+     "works": [
+      {
+       "title": "The Scream (painting, drawing and print, in rotation)",
+       "note": "One is always on view."
+      },
+      {
+       "title": "The Sun (studies)",
+       "year": "1910s"
+      },
+      {
+       "title": "Self-Portrait: Between the Clock and the Bed",
+       "year": "1940–43"
+      },
+      {
+       "title": "Vampire",
+       "year": "1895"
+      },
+      {
+       "title": "The Kiss",
+       "year": "1897"
+      }
+     ]
+    },
+    {
+     "name": "Nasjonalmuseet (National Museum)",
+     "url": "https://www.nasjonalmuseet.no/en/",
+     "note": "The Munch room in the new building that opened in 2022.",
+     "works": [
+      {
+       "title": "The Scream",
+       "year": "1893",
+       "note": "The best-known version."
+      },
+      {
+       "title": "Madonna",
+       "year": "1894"
+      },
+      {
+       "title": "The Sick Child",
+       "year": "1885–86"
+      },
+      {
+       "title": "Puberty",
+       "year": "1894–95"
+      },
+      {
+       "title": "The Dance of Life",
+       "year": "1899–1900"
+      },
+      {
+       "title": "Self-Portrait with Cigarette",
+       "year": "1895"
+      }
+     ]
+    },
+    {
+     "name": "University of Oslo Aula",
+     "url": "https://www.uio.no/english/",
+     "works": [
+      {
+       "title": "The Aula murals, incl. The Sun",
+       "year": "1909–16",
+       "note": "Open on set days and for concerts; check before you go.",
+       "tag": "limited"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Bergen",
+   "country": "Norway",
+   "museums": [
+    {
+     "name": "KODE (Rasmus Meyer collection)",
+     "url": "https://www.kodebergen.no/en",
+     "works": [
+      {
+       "title": "Evening on Karl Johan",
+       "year": "1892"
+      },
+      {
+       "title": "Jealousy",
+       "year": "1895"
+      },
+      {
+       "title": "Melancholy",
+       "year": "1894–96"
+      },
+      {
+       "title": "Inger on the Beach",
+       "year": "1889"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Stockholm and Gothenburg",
+   "country": "Sweden",
+   "museums": [
+    {
+     "name": "Thiel Gallery, Stockholm",
+     "url": "https://www.thielskagalleriet.se/en/",
+     "works": [
+      {
+       "title": "Friedrich Nietzsche",
+       "year": "1906"
+      },
+      {
+       "title": "Portrait of Ernest Thiel",
+       "year": "1907"
+      }
+     ]
+    },
+    {
+     "name": "Gothenburg Museum of Art",
+     "url": "https://www.goteborgskonstmuseum.se/en/",
+     "works": [
+      {
+       "title": "The Sick Child",
+       "year": "1896"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Germany",
+   "country": "Germany",
+   "museums": [
+    {
+     "name": "Hamburger Kunsthalle",
+     "url": "https://www.hamburger-kunsthalle.de/en",
+     "works": [
+      {
+       "title": "Madonna",
+       "year": "1893–95"
+      }
+     ]
+    },
+    {
+     "name": "Museum Folkwang, Essen",
+     "url": "https://www.museum-folkwang.de/en",
+     "works": [
+      {
+       "title": "Munch paintings, incl. Summer Night’s Dream"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Zurich",
+   "country": "Switzerland",
+   "museums": [
+    {
+     "name": "Kunsthaus Zürich",
+     "url": "https://www.kunsthaus.ch/en/",
+     "note": "One of the largest Munch groups outside Norway.",
+     "works": [
+      {
+       "title": "Portraits and late landscapes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "London",
+   "country": "UK",
+   "museums": [
+    {
+     "name": "Tate Modern",
+     "url": "https://www.tate.org.uk/visit/tate-modern",
+     "note": "Free entry; check it’s on display.",
+     "works": [
+      {
+       "title": "The Sick Child",
+       "year": "1907",
+       "tag": "limited"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Los Angeles",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "J. Paul Getty Museum",
+     "url": "https://www.getty.edu/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Starry Night",
+       "year": "1893"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

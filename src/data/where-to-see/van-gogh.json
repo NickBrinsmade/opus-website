@@ -35,12 +35,12 @@
       { "name": "Museum of Modern Art", "url": "https://www.moma.org/", "works": [
         { "title": "The Starry Night", "year": "1889" },
         { "title": "The Olive Trees", "year": "1889" } ] },
-      { "name": "The Metropolitan Museum of Art", "url": "https://www.metmuseum.org/", "works": [
+      { "name": "The Metropolitan Museum of Art", "url": "https://www.metmuseum.org/", "note": "Galleries 822 and 825, second floor.", "works": [
         { "title": "Sunflowers", "year": "1887", "note": "An earlier, Paris-period still life, not one of the famous vases." },
         { "title": "Self-Portrait with a Straw Hat", "year": "1887" },
         { "title": "L’Arlésienne: Madame Joseph-Michel Ginoux", "year": "1888–89" },
         { "title": "Wheat Field with Cypresses", "year": "1889" },
-        { "title": "Irises", "year": "1890" } ] },
+        { "title": "Irises", "year": "1890", "note": "Not listed in a public gallery on November 29, 2026; check before you go." } ] },
       { "name": "Solomon R. Guggenheim Museum", "url": "https://www.guggenheim.org/", "works": [
         { "title": "Landscape with Snow", "year": "1888" },
         { "title": "Mountains at Saint-Rémy", "year": "1889" } ] } ] },
