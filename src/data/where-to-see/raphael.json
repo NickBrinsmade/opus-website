@@ -1,0 +1,329 @@
+{
+  "artist": "Raphael",
+  "checked": "2026-11-29",
+  "complete": false,
+  "cities": [
+    {
+      "city": "Vatican City",
+      "country": "Vatican",
+      "museums": [
+        {
+          "name": "Vatican Museums",
+          "url": "https://www.museivaticani.va/",
+          "note": "The Raphael Rooms and the Pinacoteca are on the same ticket. Book ahead.",
+          "works": [
+            {
+              "title": "The Raphael Rooms (frescoes, incl. The School of Athens)",
+              "year": "1508–24",
+              "note": "Four papal rooms; he died before the last was finished."
+            },
+            {
+              "title": "The Transfiguration",
+              "year": "1516–20",
+              "note": "His last painting, hung above his coffin."
+            },
+            {
+              "title": "Madonna of Foligno",
+              "year": "1511–12"
+            },
+            {
+              "title": "The Coronation of the Virgin (Oddi Altarpiece)",
+              "year": "1502–04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "Rome",
+      "country": "Italy",
+      "museums": [
+        {
+          "name": "Galleria Borghese",
+          "url": "https://galleriaborghese.beniculturali.it/en/",
+          "note": "Timed entry, booking required.",
+          "works": [
+            {
+              "title": "The Deposition",
+              "year": "1507"
+            },
+            {
+              "title": "Lady with a Unicorn",
+              "year": "c. 1505–06"
+            }
+          ]
+        },
+        {
+          "name": "Palazzo Barberini",
+          "url": "https://www.barberinicorsini.org/en/",
+          "works": [
+            {
+              "title": "La Fornarina",
+              "year": "c. 1518–20"
+            }
+          ]
+        },
+        {
+          "name": "Villa Farnesina",
+          "url": "https://www.villafarnesina.it/",
+          "works": [
+            {
+              "title": "The Triumph of Galatea (fresco)",
+              "year": "c. 1512"
+            }
+          ]
+        },
+        {
+          "name": "The Pantheon",
+          "url": "https://www.pantheonroma.com/",
+          "note": "His tomb. Small entry fee.",
+          "works": [
+            {
+              "title": "Raphael’s tomb",
+              "year": "1520"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "Florence",
+      "country": "Italy",
+      "museums": [
+        {
+          "name": "Uffizi Gallery",
+          "url": "https://www.uffizi.it/en",
+          "works": [
+            {
+              "title": "Madonna of the Goldfinch",
+              "year": "c. 1505–06"
+            },
+            {
+              "title": "Self-Portrait",
+              "year": "c. 1504–06"
+            },
+            {
+              "title": "Portrait of Pope Leo X with Two Cardinals",
+              "year": "1518"
+            }
+          ]
+        },
+        {
+          "name": "Palazzo Pitti (Palatine Gallery)",
+          "url": "https://www.uffizi.it/en/pitti-palace",
+          "countLabel": "the largest group of his paintings in one place",
+          "works": [
+            {
+              "title": "Madonna della Seggiola",
+              "year": "c. 1513–14"
+            },
+            {
+              "title": "La Velata",
+              "year": "c. 1515–16"
+            },
+            {
+              "title": "Madonna del Granduca",
+              "year": "c. 1506–07"
+            },
+            {
+              "title": "La Donna Gravida",
+              "year": "c. 1505–06"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "Milan",
+      "country": "Italy",
+      "museums": [
+        {
+          "name": "Pinacoteca di Brera",
+          "url": "https://pinacotecabrera.org/en/",
+          "works": [
+            {
+              "title": "The Marriage of the Virgin",
+              "year": "1504"
+            }
+          ]
+        },
+        {
+          "name": "Pinacoteca Ambrosiana",
+          "url": "https://www.ambrosiana.it/en/",
+          "works": [
+            {
+              "title": "Cartoon for The School of Athens",
+              "year": "c. 1509",
+              "note": "The full-size drawing for the Vatican fresco."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "Dresden",
+      "country": "Germany",
+      "museums": [
+        {
+          "name": "Gemäldegalerie Alte Meister",
+          "url": "https://gemaeldegalerie.skd.museum/en/",
+          "works": [
+            {
+              "title": "The Sistine Madonna",
+              "year": "1512",
+              "note": "The two bored cherubs at the bottom are among the most reproduced details in art."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "Paris and Chantilly",
+      "country": "France",
+      "museums": [
+        {
+          "name": "Musée du Louvre",
+          "url": "https://www.louvre.fr/en",
+          "works": [
+            {
+              "title": "Portrait of Baldassare Castiglione",
+              "year": "c. 1514–15"
+            },
+            {
+              "title": "La Belle Jardinière",
+              "year": "1507"
+            },
+            {
+              "title": "Saint Michael Vanquishing Satan",
+              "year": "1518"
+            }
+          ]
+        },
+        {
+          "name": "Musée Condé, Chantilly",
+          "url": "https://chateaudechantilly.fr/en/",
+          "works": [
+            {
+              "title": "The Three Graces",
+              "year": "c. 1504–05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "London",
+      "country": "UK",
+      "museums": [
+        {
+          "name": "The National Gallery",
+          "url": "https://www.nationalgallery.org.uk/",
+          "note": "Free entry.",
+          "works": [
+            {
+              "title": "The Ansidei Madonna",
+              "year": "1505"
+            },
+            {
+              "title": "An Allegory (Vision of a Knight)",
+              "year": "c. 1504"
+            },
+            {
+              "title": "The Madonna of the Pinks",
+              "year": "c. 1506–07"
+            },
+            {
+              "title": "The Mond Crucifixion",
+              "year": "c. 1502–03"
+            },
+            {
+              "title": "Portrait of Pope Julius II",
+              "year": "1511"
+            }
+          ]
+        },
+        {
+          "name": "Victoria and Albert Museum",
+          "url": "https://www.vam.ac.uk/",
+          "note": "Free entry. Lent by the Royal Collection.",
+          "works": [
+            {
+              "title": "The Raphael Cartoons",
+              "year": "1515–16",
+              "note": "Seven full-size designs for tapestries for the Sistine Chapel."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "Washington",
+      "country": "USA",
+      "museums": [
+        {
+          "name": "National Gallery of Art",
+          "url": "https://www.nga.gov/",
+          "note": "Free entry. The best Raphaels in the Americas.",
+          "works": [
+            {
+              "title": "The Alba Madonna",
+              "year": "c. 1510"
+            },
+            {
+              "title": "The Small Cowper Madonna",
+              "year": "c. 1505"
+            },
+            {
+              "title": "Bindo Altoviti",
+              "year": "c. 1515"
+            },
+            {
+              "title": "Saint George and the Dragon",
+              "year": "c. 1506"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "Vienna, Munich and Berlin",
+      "country": "Austria and Germany",
+      "museums": [
+        {
+          "name": "Kunsthistorisches Museum, Vienna",
+          "url": "https://www.khm.at/en/",
+          "works": [
+            {
+              "title": "Madonna of the Meadow",
+              "year": "1506"
+            }
+          ]
+        },
+        {
+          "name": "Alte Pinakothek, Munich",
+          "url": "https://www.pinakothek.de/en",
+          "works": [
+            {
+              "title": "The Canigiani Holy Family",
+              "year": "c. 1507"
+            },
+            {
+              "title": "The Tempi Madonna",
+              "year": "1508"
+            }
+          ]
+        },
+        {
+          "name": "Gemäldegalerie, Berlin",
+          "url": "https://www.smb.museum/en/museums-institutions/gemaeldegalerie/",
+          "works": [
+            {
+              "title": "The Solly Madonna",
+              "year": "c. 1502"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
