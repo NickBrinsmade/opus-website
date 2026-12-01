@@ -1,0 +1,256 @@
+{
+ "artist": "J. M. W. Turner",
+ "checked": "2026-11-29",
+ "complete": false,
+ "cities": [
+  {
+   "city": "London",
+   "country": "UK",
+   "museums": [
+    {
+     "name": "Tate Britain (Clore Gallery)",
+     "url": "https://www.tate.org.uk/visit/tate-britain",
+     "countLabel": "about 300 oils and some 30,000 works on paper from the Turner Bequest",
+     "note": "Free entry to the collection. The Turner rooms are the heart of it.",
+     "works": [
+      {
+       "title": "Snow Storm: Hannibal and His Army Crossing the Alps",
+       "year": "1812"
+      },
+      {
+       "title": "Snow Storm: Steam-Boat off a Harbour’s Mouth",
+       "year": "1842"
+      },
+      {
+       "title": "Norham Castle, Sunrise",
+       "year": "c. 1845"
+      },
+      {
+       "title": "Peace: Burial at Sea",
+       "year": "1842"
+      },
+      {
+       "title": "Light and Colour (Goethe’s Theory)",
+       "year": "1843"
+      },
+      {
+       "title": "Sunrise with Sea Monsters",
+       "year": "c. 1845"
+      }
+     ]
+    },
+    {
+     "name": "The National Gallery",
+     "url": "https://www.nationalgallery.org.uk/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "The Fighting Temeraire",
+       "year": "1839"
+      },
+      {
+       "title": "Rain, Steam and Speed: The Great Western Railway",
+       "year": "1844"
+      },
+      {
+       "title": "Dido Building Carthage",
+       "year": "1815",
+       "note": "Hung beside two Claudes, as Turner’s will asked."
+      },
+      {
+       "title": "Ulysses Deriding Polyphemus",
+       "year": "1829"
+      }
+     ]
+    },
+    {
+     "name": "National Maritime Museum, Greenwich",
+     "url": "https://www.rmg.co.uk/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "The Battle of Trafalgar",
+       "year": "1822–24",
+       "note": "His largest painting, made for George IV."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Petworth",
+   "country": "UK",
+   "museums": [
+    {
+     "name": "Petworth House (National Trust)",
+     "url": "https://www.nationaltrust.org.uk/visit/sussex/petworth",
+     "note": "The country house where he often stayed and painted; about 20 Turners still hang there.",
+     "works": [
+      {
+       "title": "Turner’s Petworth paintings",
+       "year": "1800s–1830s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Edinburgh",
+   "country": "UK",
+   "museums": [
+    {
+     "name": "Scottish National Gallery",
+     "url": "https://www.nationalgalleries.org/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "The Vaughan Bequest watercolours",
+       "note": "38 watercolours, shown only in January each year, a tradition since 1901."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Cardiff",
+   "country": "UK",
+   "museums": [
+    {
+     "name": "National Museum Cardiff",
+     "url": "https://museum.wales/cardiff/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "The Morning after the Storm",
+       "year": "c. 1840–45"
+      },
+      {
+       "title": "The Storm",
+       "year": "c. 1840–45"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "New Haven",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "Yale Center for British Art",
+     "url": "https://britishart.yale.edu/",
+     "note": "Free entry. The largest Turner collection outside the UK.",
+     "works": [
+      {
+       "title": "Dort, or Dordrecht: The Dort Packet-Boat from Rotterdam Becalmed",
+       "year": "1818"
+      },
+      {
+       "title": "Port Ruysdael",
+       "year": "1827"
+      },
+      {
+       "title": "Staffa, Fingal’s Cave",
+       "year": "1832"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "New York",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "The Frick Collection",
+     "url": "https://www.frick.org/",
+     "works": [
+      {
+       "title": "The Harbor of Dieppe",
+       "year": "1826"
+      },
+      {
+       "title": "Cologne: The Arrival of a Packet-Boat, Evening",
+       "year": "1826"
+      },
+      {
+       "title": "Mortlake Terrace: Early Summer Morning",
+       "year": "1826"
+      },
+      {
+       "title": "Fishing Boats Entering Calais Harbor",
+       "year": "c. 1803"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Washington",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "National Gallery of Art",
+     "url": "https://www.nga.gov/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Keelmen Heaving in Coals by Moonlight",
+       "year": "1835"
+      },
+      {
+       "title": "Rotterdam Ferry-Boat",
+       "year": "1833"
+      },
+      {
+       "title": "Approach to Venice",
+       "year": "1844"
+      },
+      {
+       "title": "The Dogana and Santa Maria della Salute, Venice",
+       "year": "1843"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Boston",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "Museum of Fine Arts, Boston",
+     "url": "https://www.mfa.org/",
+     "works": [
+      {
+       "title": "The Slave Ship",
+       "year": "1840",
+       "note": "Slavers throwing overboard the dead and dying; based on a real massacre."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Los Angeles",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "J. Paul Getty Museum",
+     "url": "https://www.getty.edu/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Modern Rome: Campo Vaccino",
+       "year": "1839"
+      },
+      {
+       "title": "Van Tromp, Going About to Please His Masters",
+       "year": "1844"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
