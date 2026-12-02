@@ -1,0 +1,288 @@
+{
+ "artist": "Paul Cézanne",
+ "checked": "2026-11-29",
+ "complete": false,
+ "cities": [
+  {
+   "city": "Paris",
+   "country": "France",
+   "museums": [
+    {
+     "name": "Musée d’Orsay",
+     "url": "https://www.musee-orsay.fr/en",
+     "countLabel": "about 60 paintings",
+     "works": [
+      {
+       "title": "The Card Players",
+       "year": "c. 1893–96"
+      },
+      {
+       "title": "Apples and Oranges",
+       "year": "c. 1899"
+      },
+      {
+       "title": "The Hanged Man’s House",
+       "year": "1873"
+      },
+      {
+       "title": "Woman with a Coffeepot",
+       "year": "c. 1895"
+      },
+      {
+       "title": "A Modern Olympia",
+       "year": "c. 1873–74"
+      },
+      {
+       "title": "Still Life with Onions",
+       "year": "c. 1896–98"
+      }
+     ]
+    },
+    {
+     "name": "Musée de l’Orangerie",
+     "url": "https://www.musee-orangerie.fr/en",
+     "note": "A room of Cézannes in the Walter-Guillaume collection, downstairs from Monet’s Water Lilies.",
+     "works": [
+      {
+       "title": "Still lifes, portraits and landscapes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Aix-en-Provence",
+   "country": "France",
+   "museums": [
+    {
+     "name": "Atelier de Cézanne (Les Lauves)",
+     "url": "https://www.cezanne-en-provence.com/en/",
+     "note": "His last studio, kept with his objects. No paintings.",
+     "works": [
+      {
+       "title": "The studio",
+       "year": "1902"
+      }
+     ]
+    },
+    {
+     "name": "Musée Granet",
+     "url": "https://www.museegranet-aixenprovence.fr/en",
+     "works": [
+      {
+       "title": "Bathers",
+       "year": "c. 1890"
+      },
+      {
+       "title": "Portrait of Madame Cézanne",
+       "year": "c. 1885"
+      },
+      {
+       "title": "The Apotheosis of Delacroix",
+       "year": "c. 1890–94"
+      }
+     ]
+    },
+    {
+     "name": "Bibémus quarries and Mont Sainte-Victoire",
+     "url": "https://www.cezanne-en-provence.com/en/",
+     "note": "The landscapes themselves; the quarries are visited by guided tour.",
+     "works": [
+      {
+       "title": "The motifs he painted for 20 years"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Philadelphia",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "Barnes Foundation",
+     "url": "https://www.barnesfoundation.org/",
+     "countLabel": "69 paintings, the largest Cézanne collection anywhere",
+     "works": [
+      {
+       "title": "The Card Players",
+       "year": "1890–92",
+       "note": "The largest of the five versions."
+      },
+      {
+       "title": "The Large Bathers",
+       "year": "c. 1895–1906"
+      },
+      {
+       "title": "Mont Sainte-Victoire",
+       "year": "c. 1892–95"
+      }
+     ]
+    },
+    {
+     "name": "Philadelphia Museum of Art",
+     "url": "https://philamuseum.org/",
+     "works": [
+      {
+       "title": "The Large Bathers",
+       "year": "1898–1905",
+       "note": "The biggest and last of his three great Bathers."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "London",
+   "country": "UK",
+   "museums": [
+    {
+     "name": "The Courtauld Gallery",
+     "url": "https://courtauld.ac.uk/gallery/",
+     "works": [
+      {
+       "title": "The Card Players",
+       "year": "c. 1892–96"
+      },
+      {
+       "title": "Mont Sainte-Victoire with Large Pine",
+       "year": "c. 1887"
+      },
+      {
+       "title": "Lac d’Annecy",
+       "year": "1896"
+      },
+      {
+       "title": "Man with a Pipe",
+       "year": "c. 1892–96"
+      }
+     ]
+    },
+    {
+     "name": "The National Gallery",
+     "url": "https://www.nationalgallery.org.uk/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Bathers (Les Grandes Baigneuses)",
+       "year": "c. 1894–1905"
+      },
+      {
+       "title": "Self-Portrait",
+       "year": "c. 1880–81"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "New York",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/",
+     "works": [
+      {
+       "title": "The Card Players",
+       "year": "1890–92"
+      },
+      {
+       "title": "Madame Cézanne in the Conservatory",
+       "year": "1891"
+      },
+      {
+       "title": "Mont Sainte-Victoire and the Viaduct of the Arc River Valley",
+       "year": "1882–85"
+      },
+      {
+       "title": "Still Life with Apples and a Pot of Primroses",
+       "year": "c. 1890"
+      }
+     ]
+    },
+    {
+     "name": "Museum of Modern Art",
+     "url": "https://www.moma.org/",
+     "works": [
+      {
+       "title": "The Bather",
+       "year": "c. 1885"
+      },
+      {
+       "title": "Still Life with Apples",
+       "year": "1895–98"
+      },
+      {
+       "title": "Pines and Rocks",
+       "year": "c. 1897"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Washington and Chicago",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "National Gallery of Art, Washington",
+     "url": "https://www.nga.gov/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "The Artist’s Father, Reading L’Événement",
+       "year": "1866"
+      },
+      {
+       "title": "Boy in a Red Waistcoat",
+       "year": "1888–90"
+      }
+     ]
+    },
+    {
+     "name": "Art Institute of Chicago",
+     "url": "https://www.artic.edu/",
+     "works": [
+      {
+       "title": "The Basket of Apples",
+       "year": "c. 1893"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Zurich and Basel",
+   "country": "Switzerland",
+   "museums": [
+    {
+     "name": "Kunsthaus Zürich",
+     "url": "https://www.kunsthaus.ch/en/",
+     "note": "Now includes the Bührle collection.",
+     "works": [
+      {
+       "title": "The Boy in the Red Vest",
+       "year": "c. 1888–90",
+       "note": "Stolen from the Bührle collection in 2008 and recovered in Serbia in 2012."
+      }
+     ]
+    },
+    {
+     "name": "Kunstmuseum Basel",
+     "url": "https://kunstmuseumbasel.ch/en",
+     "works": [
+      {
+       "title": "Mont Sainte-Victoire Seen from Les Lauves",
+       "year": "1904–06"
+      },
+      {
+       "title": "Five Bathers",
+       "year": "c. 1885–87"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
