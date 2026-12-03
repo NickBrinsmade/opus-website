@@ -1,0 +1,246 @@
+{
+ "artist": "Hieronymus Bosch",
+ "checked": "2026-11-29",
+ "complete": false,
+ "cities": [
+  {
+   "city": "Madrid",
+   "country": "Spain",
+   "museums": [
+    {
+     "name": "Museo del Prado",
+     "url": "https://www.museodelprado.es/en",
+     "countLabel": "the largest Bosch collection anywhere",
+     "note": "Bought or inherited by Philip II, who collected Bosch obsessively.",
+     "works": [
+      {
+       "title": "The Garden of Earthly Delights",
+       "year": "c. 1490–1500"
+      },
+      {
+       "title": "The Haywain Triptych",
+       "year": "c. 1510–16"
+      },
+      {
+       "title": "The Adoration of the Magi",
+       "year": "c. 1494"
+      },
+      {
+       "title": "The Seven Deadly Sins and the Four Last Things",
+       "year": "c. 1505–10",
+       "note": "A painted tabletop; some scholars give it to his workshop.",
+       "tag": "disputed"
+      },
+      {
+       "title": "The Extraction of the Stone of Madness",
+       "year": "c. 1501–05"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Lisbon",
+   "country": "Portugal",
+   "museums": [
+    {
+     "name": "Museu Nacional de Arte Antiga",
+     "url": "https://www.museudearteantiga.pt/en",
+     "works": [
+      {
+       "title": "The Temptation of Saint Anthony",
+       "year": "c. 1500",
+       "note": "His other great triptych of monsters."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Vienna",
+   "country": "Austria",
+   "museums": [
+    {
+     "name": "Academy of Fine Arts Vienna (Paintings Gallery)",
+     "url": "https://www.akbild.ac.at/en/museum-and-collections/paintings-gallery",
+     "works": [
+      {
+       "title": "The Last Judgment",
+       "year": "c. 1500–05"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Venice",
+   "country": "Italy",
+   "museums": [
+    {
+     "name": "Gallerie dell’Accademia and Palazzo Grimani",
+     "url": "https://www.gallerieaccademia.it/en",
+     "note": "Venice’s three Bosch triptychs have moved between the Doge’s Palace, the Accademia and Palazzo Grimani since their restoration. Check which one is showing them.",
+     "works": [
+      {
+       "title": "The Hermit Saints Triptych",
+       "year": "c. 1495–1505"
+      },
+      {
+       "title": "The Crucifixion of Saint Wilgefortis",
+       "year": "c. 1495–1505"
+      },
+      {
+       "title": "Visions of the Hereafter",
+       "year": "c. 1505–15"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Paris",
+   "country": "France",
+   "museums": [
+    {
+     "name": "Musée du Louvre",
+     "url": "https://www.louvre.fr/en",
+     "works": [
+      {
+       "title": "The Ship of Fools",
+       "year": "c. 1500",
+       "note": "The top of a panel that was sawn apart; the bottom is at Yale."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Rotterdam",
+   "country": "Netherlands",
+   "museums": [
+    {
+     "name": "Museum Boijmans Van Beuningen",
+     "url": "https://www.boijmans.nl/en",
+     "note": "The museum building is closed for renovation; some works are shown in its Depot next door.",
+     "works": [
+      {
+       "title": "The Wayfarer (The Peddler)",
+       "year": "c. 1500",
+       "tag": "limited"
+      },
+      {
+       "title": "Saint Christopher Carrying the Christ Child",
+       "year": "c. 1490–1500",
+       "tag": "limited"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Berlin and Frankfurt",
+   "country": "Germany",
+   "museums": [
+    {
+     "name": "Gemäldegalerie, Berlin",
+     "url": "https://www.smb.museum/en/museums-institutions/gemaeldegalerie/",
+     "works": [
+      {
+       "title": "Saint John the Evangelist on Patmos",
+       "year": "c. 1490–95"
+      }
+     ]
+    },
+    {
+     "name": "Städel Museum, Frankfurt",
+     "url": "https://www.staedelmuseum.de/en",
+     "works": [
+      {
+       "title": "Ecce Homo",
+       "year": "c. 1475–85"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Ghent and Bruges",
+   "country": "Belgium",
+   "museums": [
+    {
+     "name": "Museum of Fine Arts (MSK), Ghent",
+     "url": "https://www.mskgent.be/en",
+     "works": [
+      {
+       "title": "Christ Carrying the Cross",
+       "year": "c. 1510–35",
+       "tag": "disputed"
+      },
+      {
+       "title": "Saint Jerome at Prayer",
+       "year": "c. 1485–95"
+      }
+     ]
+    },
+    {
+     "name": "Groeningemuseum, Bruges",
+     "url": "https://www.museabrugge.be/en",
+     "works": [
+      {
+       "title": "The Last Judgment",
+       "year": "c. 1495–1505",
+       "note": "Often given to his workshop.",
+       "tag": "disputed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "London",
+   "country": "UK",
+   "museums": [
+    {
+     "name": "The National Gallery",
+     "url": "https://www.nationalgallery.org.uk/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Christ Mocked (The Crowning with Thorns)",
+       "year": "c. 1510"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Washington and New Haven",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "National Gallery of Art, Washington",
+     "url": "https://www.nga.gov/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Death and the Miser",
+       "year": "c. 1485–90"
+      }
+     ]
+    },
+    {
+     "name": "Yale University Art Gallery, New Haven",
+     "url": "https://artgallery.yale.edu/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Allegory of Intemperance",
+       "year": "c. 1500",
+       "note": "The bottom half of the Louvre’s Ship of Fools."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

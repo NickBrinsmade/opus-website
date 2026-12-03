@@ -1,0 +1,282 @@
+{
+ "artist": "Edward Hopper",
+ "checked": "2026-11-29",
+ "complete": false,
+ "cities": [
+  {
+   "city": "New York",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "Whitney Museum of American Art",
+     "url": "https://whitney.org/",
+     "countLabel": "more than 3,000 works left by his widow, Josephine Hopper",
+     "note": "The largest Hopper collection anywhere. Not everything is on view at once.",
+     "works": [
+      {
+       "title": "Early Sunday Morning",
+       "year": "1930"
+      },
+      {
+       "title": "A Woman in the Sun",
+       "year": "1961"
+      },
+      {
+       "title": "Second Story Sunlight",
+       "year": "1960"
+      },
+      {
+       "title": "Railroad Sunset",
+       "year": "1929"
+      },
+      {
+       "title": "Soir Bleu",
+       "year": "1914"
+      }
+     ]
+    },
+    {
+     "name": "Museum of Modern Art",
+     "url": "https://www.moma.org/",
+     "works": [
+      {
+       "title": "House by the Railroad",
+       "year": "1925",
+       "note": "The first painting MoMA ever acquired."
+      },
+      {
+       "title": "Gas",
+       "year": "1940"
+      },
+      {
+       "title": "New York Movie",
+       "year": "1939"
+      },
+      {
+       "title": "Night Windows",
+       "year": "1928"
+      }
+     ]
+    },
+    {
+     "name": "The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/",
+     "works": [
+      {
+       "title": "Office in a Small City",
+       "year": "1953"
+      },
+      {
+       "title": "From Williamsburg Bridge",
+       "year": "1928"
+      },
+      {
+       "title": "The Lighthouse at Two Lights",
+       "year": "1929"
+      },
+      {
+       "title": "Tables for Ladies",
+       "year": "1930"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Nyack",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "Edward Hopper House Museum & Study Center",
+     "url": "https://www.edwardhopperhouse.org/",
+     "note": "His birthplace, an hour up the Hudson from Manhattan. Exhibitions, not his major paintings.",
+     "works": [
+      {
+       "title": "The house where he grew up"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Chicago",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "Art Institute of Chicago",
+     "url": "https://www.artic.edu/",
+     "works": [
+      {
+       "title": "Nighthawks",
+       "year": "1942"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Washington",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "National Gallery of Art",
+     "url": "https://www.nga.gov/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Cape Cod Evening",
+       "year": "1939"
+      },
+      {
+       "title": "Ground Swell",
+       "year": "1939"
+      }
+     ]
+    },
+    {
+     "name": "Smithsonian American Art Museum",
+     "url": "https://americanart.si.edu/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Cape Cod Morning",
+       "year": "1950"
+      },
+      {
+       "title": "People in the Sun",
+       "year": "1960"
+      }
+     ]
+    },
+    {
+     "name": "Hirshhorn Museum",
+     "url": "https://hirshhorn.si.edu/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Hotel by a Railroad",
+       "year": "1952"
+      }
+     ]
+    },
+    {
+     "name": "The Phillips Collection",
+     "url": "https://www.phillipscollection.org/",
+     "works": [
+      {
+       "title": "Sunday",
+       "year": "1926"
+      },
+      {
+       "title": "Approaching a City",
+       "year": "1946"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Boston",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "Museum of Fine Arts, Boston",
+     "url": "https://www.mfa.org/",
+     "works": [
+      {
+       "title": "Room in Brooklyn",
+       "year": "1932"
+      },
+      {
+       "title": "Drug Store",
+       "year": "1927"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "The Midwest",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "Des Moines Art Center",
+     "url": "https://desmoinesartcenter.org/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Automat",
+       "year": "1927"
+      }
+     ]
+    },
+    {
+     "name": "Columbus Museum of Art",
+     "url": "https://www.columbusmuseum.org/",
+     "works": [
+      {
+       "title": "Morning Sun",
+       "year": "1952"
+      }
+     ]
+    },
+    {
+     "name": "Walker Art Center, Minneapolis",
+     "url": "https://walkerart.org/",
+     "works": [
+      {
+       "title": "Office at Night",
+       "year": "1940"
+      }
+     ]
+    },
+    {
+     "name": "Newfields (Indianapolis Museum of Art)",
+     "url": "https://discovernewfields.org/",
+     "works": [
+      {
+       "title": "Hotel Lobby",
+       "year": "1943"
+      }
+     ]
+    },
+    {
+     "name": "Sheldon Museum of Art, Lincoln",
+     "url": "https://sheldonartmuseum.org/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Room in New York",
+       "year": "1932"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Madrid",
+   "country": "Spain",
+   "museums": [
+    {
+     "name": "Museo Nacional Thyssen-Bornemisza",
+     "url": "https://www.museothyssen.org/en",
+     "note": "The best place to see Hopper in Europe.",
+     "works": [
+      {
+       "title": "Hotel Room",
+       "year": "1931"
+      },
+      {
+       "title": "Girl at Sewing Machine",
+       "year": "c. 1921"
+      },
+      {
+       "title": "Dead Tree and Side of Lombard House",
+       "year": "1931"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

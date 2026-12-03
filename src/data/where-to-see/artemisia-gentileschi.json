@@ -1,0 +1,264 @@
+{
+ "artist": "Artemisia Gentileschi",
+ "checked": "2026-11-29",
+ "complete": false,
+ "cities": [
+  {
+   "city": "Naples",
+   "country": "Italy",
+   "museums": [
+    {
+     "name": "Museo di Capodimonte",
+     "url": "https://capodimonte.cultura.gov.it/",
+     "works": [
+      {
+       "title": "Judith Slaying Holofernes",
+       "year": "c. 1612–13",
+       "note": "The first of her two great versions."
+      },
+      {
+       "title": "Annunciation",
+       "year": "1630"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Pozzuoli",
+   "country": "Italy",
+   "museums": [
+    {
+     "name": "Pozzuoli Cathedral (Rione Terra)",
+     "url": "https://www.rioneterra.it/",
+     "note": "Painted for the cathedral, which reopened after decades of restoration.",
+     "works": [
+      {
+       "title": "Saint Januarius in the Amphitheatre at Pozzuoli",
+       "year": "c. 1636",
+       "tag": "limited"
+      },
+      {
+       "title": "The Adoration of the Magi",
+       "year": "c. 1636",
+       "tag": "limited"
+      },
+      {
+       "title": "Saints Proculus and Nicea",
+       "year": "c. 1636",
+       "tag": "limited"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Florence",
+   "country": "Italy",
+   "museums": [
+    {
+     "name": "Uffizi Gallery",
+     "url": "https://www.uffizi.it/en",
+     "works": [
+      {
+       "title": "Judith Beheading Holofernes",
+       "year": "c. 1620",
+       "note": "The larger, bloodier second version."
+      },
+      {
+       "title": "Saint Catherine of Alexandria",
+       "year": "c. 1619"
+      }
+     ]
+    },
+    {
+     "name": "Palazzo Pitti (Palatine Gallery)",
+     "url": "https://www.uffizi.it/en/pitti-palace",
+     "works": [
+      {
+       "title": "Judith and Her Maidservant",
+       "year": "c. 1613–14"
+      },
+      {
+       "title": "The Conversion of the Magdalene",
+       "year": "c. 1617–20"
+      }
+     ]
+    },
+    {
+     "name": "Casa Buonarroti",
+     "url": "https://www.casabuonarroti.it/en/",
+     "works": [
+      {
+       "title": "Allegory of Inclination",
+       "year": "1615–16",
+       "note": "A ceiling panel in Michelangelo’s family house, painted when she was in her early twenties."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "London",
+   "country": "UK",
+   "museums": [
+    {
+     "name": "The National Gallery",
+     "url": "https://www.nationalgallery.org.uk/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Self-Portrait as Saint Catherine of Alexandria",
+       "year": "c. 1615–17",
+       "note": "Bought in 2018, when there were only about 20 paintings by women in the whole collection."
+      }
+     ]
+    },
+    {
+     "name": "Royal Collection",
+     "url": "https://www.rct.uk/",
+     "works": [
+      {
+       "title": "Self-Portrait as the Allegory of Painting",
+       "year": "c. 1638–39",
+       "note": "Hangs in a royal palace; check where.",
+       "tag": "limited"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Madrid",
+   "country": "Spain",
+   "museums": [
+    {
+     "name": "Museo del Prado",
+     "url": "https://www.museodelprado.es/en",
+     "works": [
+      {
+       "title": "The Birth of Saint John the Baptist",
+       "year": "c. 1635"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Budapest",
+   "country": "Hungary",
+   "museums": [
+    {
+     "name": "Museum of Fine Arts",
+     "url": "https://www.szepmuveszeti.hu/en/",
+     "works": [
+      {
+       "title": "Jael and Sisera",
+       "year": "1620"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Pommersfelden",
+   "country": "Germany",
+   "museums": [
+    {
+     "name": "Schloss Weißenstein",
+     "url": "https://www.schoenborn.de/",
+     "note": "A private castle collection, open by guided tour in season.",
+     "works": [
+      {
+       "title": "Susanna and the Elders",
+       "year": "1610",
+       "note": "Her earliest known painting, signed and dated at 17.",
+       "tag": "limited"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "New York",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/",
+     "works": [
+      {
+       "title": "Esther before Ahasuerus",
+       "year": "c. 1628–35"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Detroit",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "Detroit Institute of Arts",
+     "url": "https://dia.org/",
+     "works": [
+      {
+       "title": "Judith and Her Maidservant with the Head of Holofernes",
+       "year": "c. 1623–25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Elsewhere in the US",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "Wadsworth Atheneum, Hartford",
+     "url": "https://www.thewadsworth.org/",
+     "works": [
+      {
+       "title": "Self-Portrait as a Lute Player",
+       "year": "c. 1615–18"
+      }
+     ]
+    },
+    {
+     "name": "Saint Louis Art Museum",
+     "url": "https://www.slam.org/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Danaë",
+       "year": "c. 1612"
+      }
+     ]
+    },
+    {
+     "name": "J. Paul Getty Museum, Los Angeles",
+     "url": "https://www.getty.edu/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Lucretia",
+       "year": "c. 1627"
+      }
+     ]
+    },
+    {
+     "name": "Toledo Museum of Art, Ohio",
+     "url": "https://www.toledomuseum.org/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Lot and His Daughters",
+       "year": "c. 1635–38"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,322 @@
+{
+ "artist": "Pieter Bruegel the Elder",
+ "checked": "2026-11-29",
+ "complete": false,
+ "cities": [
+  {
+   "city": "Vienna",
+   "country": "Austria",
+   "museums": [
+    {
+     "name": "Kunsthistorisches Museum",
+     "url": "https://www.khm.at/en/",
+     "countLabel": "about a dozen paintings, the largest Bruegel collection anywhere",
+     "note": "All in one room.",
+     "works": [
+      {
+       "title": "The Hunters in the Snow",
+       "year": "1565"
+      },
+      {
+       "title": "The Gloomy Day",
+       "year": "1565"
+      },
+      {
+       "title": "The Return of the Herd",
+       "year": "1565"
+      },
+      {
+       "title": "The Tower of Babel",
+       "year": "1563"
+      },
+      {
+       "title": "Children’s Games",
+       "year": "1560"
+      },
+      {
+       "title": "The Fight Between Carnival and Lent",
+       "year": "1559"
+      },
+      {
+       "title": "The Procession to Calvary",
+       "year": "1564"
+      },
+      {
+       "title": "The Peasant Wedding",
+       "year": "c. 1568"
+      },
+      {
+       "title": "The Peasant Dance",
+       "year": "c. 1568"
+      },
+      {
+       "title": "The Suicide of Saul",
+       "year": "1562"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Brussels",
+   "country": "Belgium",
+   "museums": [
+    {
+     "name": "Royal Museums of Fine Arts of Belgium",
+     "url": "https://fine-arts-museum.be/en",
+     "works": [
+      {
+       "title": "The Fall of the Rebel Angels",
+       "year": "1562"
+      },
+      {
+       "title": "The Census at Bethlehem",
+       "year": "1566"
+      },
+      {
+       "title": "Winter Landscape with a Bird Trap",
+       "year": "1565"
+      },
+      {
+       "title": "Landscape with the Fall of Icarus",
+       "year": "c. 1560s",
+       "note": "Probably an early copy of a lost Bruegel; still worth seeing.",
+       "tag": "disputed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Antwerp",
+   "country": "Belgium",
+   "museums": [
+    {
+     "name": "Museum Mayer van den Bergh",
+     "url": "https://www.museummayervandenbergh.be/en",
+     "works": [
+      {
+       "title": "Dulle Griet (Mad Meg)",
+       "year": "1563"
+      },
+      {
+       "title": "The Twelve Proverbs",
+       "year": "1558"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Berlin",
+   "country": "Germany",
+   "museums": [
+    {
+     "name": "Gemäldegalerie",
+     "url": "https://www.smb.museum/en/museums-institutions/gemaeldegalerie/",
+     "works": [
+      {
+       "title": "Netherlandish Proverbs",
+       "year": "1559",
+       "note": "More than 100 proverbs acted out in one village."
+      },
+      {
+       "title": "Two Monkeys",
+       "year": "1562"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Madrid",
+   "country": "Spain",
+   "museums": [
+    {
+     "name": "Museo del Prado",
+     "url": "https://www.museodelprado.es/en",
+     "works": [
+      {
+       "title": "The Triumph of Death",
+       "year": "c. 1562"
+      },
+      {
+       "title": "The Wine of Saint Martin’s Day",
+       "year": "c. 1565–68",
+       "note": "Identified as a Bruegel only in 2010."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Naples",
+   "country": "Italy",
+   "museums": [
+    {
+     "name": "Museo di Capodimonte",
+     "url": "https://capodimonte.cultura.gov.it/",
+     "works": [
+      {
+       "title": "The Blind Leading the Blind",
+       "year": "1568"
+      },
+      {
+       "title": "The Misanthrope",
+       "year": "1568"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Munich and Darmstadt",
+   "country": "Germany",
+   "museums": [
+    {
+     "name": "Alte Pinakothek, Munich",
+     "url": "https://www.pinakothek.de/en",
+     "works": [
+      {
+       "title": "The Land of Cockaigne",
+       "year": "1567"
+      }
+     ]
+    },
+    {
+     "name": "Hessisches Landesmuseum, Darmstadt",
+     "url": "https://www.hlmd.de/en/",
+     "works": [
+      {
+       "title": "The Magpie on the Gallows",
+       "year": "1568"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Prague",
+   "country": "Czech Republic",
+   "museums": [
+    {
+     "name": "Lobkowicz Palace (Prague Castle)",
+     "url": "https://www.lobkowicz.cz/en",
+     "note": "A private family collection open to visitors.",
+     "works": [
+      {
+       "title": "The Hay Harvest",
+       "year": "1565",
+       "note": "One of the five surviving Seasons paintings."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "London",
+   "country": "UK",
+   "museums": [
+    {
+     "name": "The National Gallery",
+     "url": "https://www.nationalgallery.org.uk/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "The Adoration of the Kings",
+       "year": "1564"
+      }
+     ]
+    },
+    {
+     "name": "The Courtauld Gallery",
+     "url": "https://courtauld.ac.uk/gallery/",
+     "works": [
+      {
+       "title": "Christ and the Woman Taken in Adultery",
+       "year": "1565",
+       "note": "Painted in shades of grey."
+      }
+     ]
+    },
+    {
+     "name": "Royal Collection (Hampton Court Palace)",
+     "url": "https://www.rct.uk/",
+     "works": [
+      {
+       "title": "The Massacre of the Innocents",
+       "year": "c. 1565–67",
+       "note": "Shown in the royal palaces; check where it is hanging.",
+       "tag": "limited"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Paris",
+   "country": "France",
+   "museums": [
+    {
+     "name": "Musée du Louvre",
+     "url": "https://www.louvre.fr/en",
+     "works": [
+      {
+       "title": "The Beggars",
+       "year": "1568"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "New York",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/",
+     "works": [
+      {
+       "title": "The Harvesters",
+       "year": "1565",
+       "note": "The only one of the Seasons outside Europe."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Detroit",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "Detroit Institute of Arts",
+     "url": "https://dia.org/",
+     "works": [
+      {
+       "title": "The Wedding Dance",
+       "year": "c. 1566"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Budapest",
+   "country": "Hungary",
+   "museums": [
+    {
+     "name": "Museum of Fine Arts",
+     "url": "https://www.szepmuveszeti.hu/en/",
+     "works": [
+      {
+       "title": "Saint John the Baptist Preaching",
+       "year": "1566"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

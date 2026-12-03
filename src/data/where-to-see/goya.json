@@ -1,0 +1,237 @@
+{
+ "artist": "Francisco Goya",
+ "checked": "2026-11-29",
+ "complete": false,
+ "cities": [
+  {
+   "city": "Madrid",
+   "country": "Spain",
+   "museums": [
+    {
+     "name": "Museo del Prado",
+     "url": "https://www.museodelprado.es/en",
+     "countLabel": "the largest Goya collection anywhere",
+     "works": [
+      {
+       "title": "The Third of May 1808",
+       "year": "1814"
+      },
+      {
+       "title": "The Second of May 1808",
+       "year": "1814"
+      },
+      {
+       "title": "The Nude Maja",
+       "year": "c. 1797–1800"
+      },
+      {
+       "title": "The Clothed Maja",
+       "year": "c. 1800–07",
+       "note": "Hung beside the nude."
+      },
+      {
+       "title": "Charles IV of Spain and His Family",
+       "year": "1800"
+      },
+      {
+       "title": "The Black Paintings, incl. Saturn Devouring His Son and The Dog",
+       "year": "1819–23",
+       "note": "Painted on the walls of his house, later moved to canvas."
+      },
+      {
+       "title": "The Milkmaid of Bordeaux",
+       "year": "c. 1825–27"
+      },
+      {
+       "title": "Tapestry cartoons, incl. The Parasol",
+       "year": "1770s–80s"
+      }
+     ]
+    },
+    {
+     "name": "Real Academia de Bellas Artes de San Fernando",
+     "url": "https://www.realacademiabellasartessanfernando.com/en",
+     "works": [
+      {
+       "title": "The Burial of the Sardine",
+       "year": "c. 1812–19"
+      },
+      {
+       "title": "The Madhouse",
+       "year": "c. 1812–19"
+      },
+      {
+       "title": "Self-Portrait",
+       "year": "1815"
+      }
+     ]
+    },
+    {
+     "name": "Ermita de San Antonio de la Florida",
+     "url": "https://www.madrid.es/",
+     "note": "Free entry. Closed Mondays.",
+     "works": [
+      {
+       "title": "Ceiling and dome frescoes",
+       "year": "1798",
+       "note": "Goya is buried here, under his own frescoes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Zaragoza and Fuendetodos",
+   "country": "Spain",
+   "museums": [
+    {
+     "name": "Basílica del Pilar, Zaragoza",
+     "url": "https://www.basilicadelpilar.es/",
+     "works": [
+      {
+       "title": "Regina Martyrum (dome fresco)",
+       "year": "1780–81"
+      }
+     ]
+    },
+    {
+     "name": "Museo Goya – Colección Ibercaja, Zaragoza",
+     "url": "https://museogoya.ibercaja.es/en",
+     "works": [
+      {
+       "title": "Paintings, plus all four of his great print series"
+      }
+     ]
+    },
+    {
+     "name": "Fuendetodos",
+     "url": "https://www.fundacionfuendetodosgoya.org/",
+     "note": "His birthplace, 45 km from Zaragoza, with the house and a print museum.",
+     "works": [
+      {
+       "title": "Goya’s birthplace"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "London",
+   "country": "UK",
+   "museums": [
+    {
+     "name": "The National Gallery",
+     "url": "https://www.nationalgallery.org.uk/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "The Duke of Wellington",
+       "year": "1812–14",
+       "note": "Stolen from the gallery in 1961 and returned in 1965."
+      },
+      {
+       "title": "Doña Isabel de Porcel",
+       "year": "before 1805"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Paris, Lille and Castres",
+   "country": "France",
+   "museums": [
+    {
+     "name": "Musée du Louvre",
+     "url": "https://www.louvre.fr/en",
+     "works": [
+      {
+       "title": "Portrait of the Marquesa de la Solana",
+       "year": "c. 1795"
+      }
+     ]
+    },
+    {
+     "name": "Palais des Beaux-Arts, Lille",
+     "url": "https://pba.lille.fr/en",
+     "works": [
+      {
+       "title": "The Young Ones and The Old Ones",
+       "year": "c. 1808–12"
+      }
+     ]
+    },
+    {
+     "name": "Musée Goya, Castres",
+     "url": "https://www.musee-goya.fr/",
+     "works": [
+      {
+       "title": "Self-Portrait with Spectacles",
+       "year": "c. 1800"
+      },
+      {
+       "title": "The Junta of the Philippines",
+       "year": "c. 1815"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "New York",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/",
+     "works": [
+      {
+       "title": "Manuel Osorio Manrique de Zuñiga",
+       "year": "1787–88",
+       "note": "The boy in red with a pet magpie and three watching cats."
+      }
+     ]
+    },
+    {
+     "name": "The Frick Collection",
+     "url": "https://www.frick.org/",
+     "works": [
+      {
+       "title": "The Forge",
+       "year": "c. 1815–20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Washington and Minneapolis",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "National Gallery of Art, Washington",
+     "url": "https://www.nga.gov/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "The Marquesa de Pontejos",
+       "year": "c. 1786"
+      }
+     ]
+    },
+    {
+     "name": "Minneapolis Institute of Art",
+     "url": "https://new.artsmia.org/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Self-Portrait with Dr Arrieta",
+       "year": "1820",
+       "note": "A thank-you to the doctor who saved his life."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

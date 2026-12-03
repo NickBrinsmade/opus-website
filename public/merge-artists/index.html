@@ -361,7 +361,7 @@ function artistCard(a) {
   const variants = (a.name_variants || []).filter((v) => v !== a.canonical_name);
   const insts = (a.institutions || []).map((i) => `${i.name}${i.city ? " (" + i.city + ")" : ""} · ${num(i.works)}`);
   const works = (a.sample_works || []).map((w) => `<div class="work" title="${esc(w.title)}${w.date ? " · " + esc(w.date) : ""}${w.institution ? " · " + esc(w.institution) : ""}">
-      ${w.thumb ? `<img src="${esc(w.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fb="–" data-fb-class="ph">` : `<div class="ph" aria-hidden="true">©</div>`}
+      ${w.thumb ? `<img src="${esc(w.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fb="–" data-fb-class="ph">` : `<div class="ph" aria-hidden="true">–</div>`}
       <div class="cap">${esc(w.title)}${w.date ? " · " + esc(w.date) : ""}</div></div>`).join("");
   return `<div class="card">${avatar(a, "lg")}
     <div><div class="t">${esc(a.canonical_name)}</div>

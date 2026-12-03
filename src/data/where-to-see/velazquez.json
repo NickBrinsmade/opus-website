@@ -1,0 +1,284 @@
+{
+ "artist": "Diego Velázquez",
+ "checked": "2026-11-29",
+ "complete": false,
+ "cities": [
+  {
+   "city": "Madrid",
+   "country": "Spain",
+   "museums": [
+    {
+     "name": "Museo del Prado",
+     "url": "https://www.museodelprado.es/en",
+     "countLabel": "about 50 paintings, the largest Velázquez collection anywhere",
+     "works": [
+      {
+       "title": "Las Meninas",
+       "year": "1656"
+      },
+      {
+       "title": "The Surrender of Breda",
+       "year": "1635"
+      },
+      {
+       "title": "The Spinners (The Fable of Arachne)",
+       "year": "c. 1655–60"
+      },
+      {
+       "title": "The Triumph of Bacchus (Los Borrachos)",
+       "year": "1628–29"
+      },
+      {
+       "title": "Apollo in the Forge of Vulcan",
+       "year": "1630"
+      },
+      {
+       "title": "Christ Crucified",
+       "year": "c. 1632"
+      },
+      {
+       "title": "Equestrian Portrait of Prince Balthasar Charles",
+       "year": "1634–35"
+      },
+      {
+       "title": "Infanta Margarita Teresa in a Pink Dress",
+       "year": "c. 1660",
+       "note": "Finished by his son-in-law after his death."
+      }
+     ]
+    },
+    {
+     "name": "Royal Monastery of El Escorial",
+     "url": "https://www.patrimonionacional.es/en",
+     "note": "An hour from Madrid.",
+     "works": [
+      {
+       "title": "Joseph’s Bloody Coat Brought to Jacob",
+       "year": "1630"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Seville",
+   "country": "Spain",
+   "museums": [
+    {
+     "name": "Centro Velázquez (Hospital de los Venerables)",
+     "url": "https://www.focus.abengoa.es/",
+     "note": "In the city where he was born and trained.",
+     "works": [
+      {
+       "title": "Saint Rufina",
+       "year": "c. 1629–32"
+      },
+      {
+       "title": "The Immaculate Conception",
+       "year": "c. 1616–18"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "London",
+   "country": "UK",
+   "museums": [
+    {
+     "name": "The National Gallery",
+     "url": "https://www.nationalgallery.org.uk/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "The Toilet of Venus (The Rokeby Venus)",
+       "year": "1647–51",
+       "note": "His only surviving female nude."
+      },
+      {
+       "title": "Christ in the House of Martha and Mary",
+       "year": "1618"
+      },
+      {
+       "title": "The Immaculate Conception and Saint John the Evangelist on Patmos",
+       "year": "c. 1618",
+       "note": "A pair painted for a Seville convent."
+      },
+      {
+       "title": "Philip IV of Spain in Brown and Silver",
+       "year": "c. 1631–32"
+      }
+     ]
+    },
+    {
+     "name": "Apsley House",
+     "url": "https://www.english-heritage.org.uk/visit/places/apsley-house/",
+     "works": [
+      {
+       "title": "The Waterseller of Seville",
+       "year": "c. 1618–22"
+      }
+     ]
+    },
+    {
+     "name": "The Wallace Collection",
+     "url": "https://www.wallacecollection.org/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "The Lady with a Fan",
+       "year": "c. 1640"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Edinburgh",
+   "country": "UK",
+   "museums": [
+    {
+     "name": "Scottish National Gallery",
+     "url": "https://www.nationalgalleries.org/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "An Old Woman Cooking Eggs",
+       "year": "1618",
+       "note": "Painted at about 19."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Dublin",
+   "country": "Ireland",
+   "museums": [
+    {
+     "name": "National Gallery of Ireland",
+     "url": "https://www.nationalgallery.ie/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "Kitchen Maid with the Supper at Emmaus",
+       "year": "c. 1617–18"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Rome",
+   "country": "Italy",
+   "museums": [
+    {
+     "name": "Galleria Doria Pamphilj",
+     "url": "https://www.doriapamphilj.it/en/",
+     "works": [
+      {
+       "title": "Portrait of Pope Innocent X",
+       "year": "1650",
+       "note": "Still in the family palace of the pope he painted."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Vienna",
+   "country": "Austria",
+   "museums": [
+    {
+     "name": "Kunsthistorisches Museum",
+     "url": "https://www.khm.at/en/",
+     "note": "Portraits sent from Madrid to the Austrian court.",
+     "works": [
+      {
+       "title": "Infanta Margarita Teresa in a Blue Dress",
+       "year": "1659"
+      },
+      {
+       "title": "Infanta Margarita Teresa in a White Dress",
+       "year": "c. 1656"
+      },
+      {
+       "title": "Infanta Maria Theresa",
+       "year": "1652–53"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "New York",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/",
+     "works": [
+      {
+       "title": "Juan de Pareja",
+       "year": "1650",
+       "note": "His enslaved assistant, whom he freed; Pareja became a painter himself."
+      }
+     ]
+    },
+    {
+     "name": "The Frick Collection",
+     "url": "https://www.frick.org/",
+     "works": [
+      {
+       "title": "King Philip IV of Spain (The Fraga Philip)",
+       "year": "1644"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Boston and Washington",
+   "country": "USA",
+   "museums": [
+    {
+     "name": "Museum of Fine Arts, Boston",
+     "url": "https://www.mfa.org/",
+     "works": [
+      {
+       "title": "Prince Baltasar Carlos with a Dwarf",
+       "year": "1631"
+      }
+     ]
+    },
+    {
+     "name": "National Gallery of Art, Washington",
+     "url": "https://www.nga.gov/",
+     "note": "Free entry.",
+     "works": [
+      {
+       "title": "The Needlewoman",
+       "year": "c. 1640–50"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "city": "Berlin",
+   "country": "Germany",
+   "museums": [
+    {
+     "name": "Gemäldegalerie",
+     "url": "https://www.smb.museum/en/museums-institutions/gemaeldegalerie/",
+     "works": [
+      {
+       "title": "Three Musicians",
+       "year": "c. 1617–18"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
