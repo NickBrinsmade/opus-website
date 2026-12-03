@@ -1,0 +1,254 @@
+{
+  "artist": "Edgar Degas",
+  "checked": "2026-11-29",
+  "complete": false,
+  "cities": [
+    {
+      "city": "Paris",
+      "country": "France",
+      "museums": [
+        {
+          "name": "Musée d’Orsay",
+          "url": "https://www.musee-orsay.fr/en",
+          "countLabel": "the largest Degas collection anywhere",
+          "works": [
+            {
+              "title": "The Ballet Class",
+              "year": "1871–74"
+            },
+            {
+              "title": "In a Café (L’Absinthe)",
+              "year": "1875–76"
+            },
+            {
+              "title": "The Bellelli Family",
+              "year": "1858–69"
+            },
+            {
+              "title": "The Orchestra at the Opera",
+              "year": "c. 1870"
+            },
+            {
+              "title": "The Tub",
+              "year": "1886"
+            },
+            {
+              "title": "Little Dancer Aged Fourteen (bronze cast)",
+              "year": "1921–31",
+              "note": "Cast after his death from the original wax."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "Pau",
+      "country": "France",
+      "museums": [
+        {
+          "name": "Musée des Beaux-Arts de Pau",
+          "url": "https://www.pau.fr/",
+          "works": [
+            {
+              "title": "A Cotton Office in New Orleans",
+              "year": "1873",
+              "note": "Bought by the museum in 1878, the first Degas any museum acquired."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "New York",
+      "country": "USA",
+      "museums": [
+        {
+          "name": "The Metropolitan Museum of Art",
+          "url": "https://www.metmuseum.org/",
+          "countLabel": "one of the largest Degas collections, much of it from the Havemeyers",
+          "works": [
+            {
+              "title": "The Dance Class",
+              "year": "1874"
+            },
+            {
+              "title": "The Collector of Prints",
+              "year": "1866"
+            },
+            {
+              "title": "A Woman Seated beside a Vase of Flowers",
+              "year": "1865"
+            },
+            {
+              "title": "Little Dancer Aged Fourteen (bronze cast)",
+              "year": "1922"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "Washington",
+      "country": "USA",
+      "museums": [
+        {
+          "name": "National Gallery of Art",
+          "url": "https://www.nga.gov/",
+          "note": "Free entry.",
+          "works": [
+            {
+              "title": "Little Dancer Aged Fourteen",
+              "year": "1878–81",
+              "note": "The original wax figure, with real hair and a fabric tutu, the only version Degas made himself."
+            },
+            {
+              "title": "The Dance Lesson",
+              "year": "c. 1879"
+            },
+            {
+              "title": "Scene from the Steeplechase: The Fallen Jockey",
+              "year": "1866"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "Elsewhere in the US",
+      "country": "USA",
+      "museums": [
+        {
+          "name": "Art Institute of Chicago",
+          "url": "https://www.artic.edu/",
+          "works": [
+            {
+              "title": "The Millinery Shop",
+              "year": "1879–86"
+            }
+          ]
+        },
+        {
+          "name": "Norton Simon Museum, Pasadena",
+          "url": "https://www.nortonsimon.org/",
+          "works": [
+            {
+              "title": "Women Ironing",
+              "year": "c. 1884"
+            },
+            {
+              "title": "Dancers in the Wings",
+              "year": "c. 1876"
+            },
+            {
+              "title": "A large group of his bronzes"
+            }
+          ]
+        },
+        {
+          "name": "Philadelphia Museum of Art",
+          "url": "https://philamuseum.org/",
+          "works": [
+            {
+              "title": "Interior (The Rape)",
+              "year": "1868–69"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "New Orleans",
+      "country": "USA",
+      "museums": [
+        {
+          "name": "Degas House",
+          "url": "https://www.degashouse.com/",
+          "note": "The family house where he stayed in 1872–73, now a guesthouse with tours. Reproductions only.",
+          "works": [
+            {
+              "title": "The house he painted from"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "London",
+      "country": "UK",
+      "museums": [
+        {
+          "name": "The National Gallery",
+          "url": "https://www.nationalgallery.org.uk/",
+          "note": "Free entry.",
+          "works": [
+            {
+              "title": "Miss La La at the Cirque Fernando",
+              "year": "1879"
+            },
+            {
+              "title": "After the Bath, Woman Drying Herself",
+              "year": "c. 1890–95"
+            },
+            {
+              "title": "Young Spartans Exercising",
+              "year": "c. 1860"
+            }
+          ]
+        },
+        {
+          "name": "The Courtauld Gallery",
+          "url": "https://courtauld.ac.uk/gallery/",
+          "works": [
+            {
+              "title": "Two Dancers on a Stage",
+              "year": "1874"
+            },
+            {
+              "title": "Woman at a Window",
+              "year": "c. 1871–72"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "Glasgow",
+      "country": "UK",
+      "museums": [
+        {
+          "name": "The Burrell Collection",
+          "url": "https://burrell.glasgowmuseums.com/",
+          "note": "Free entry. Reopened in 2022 after renovation.",
+          "works": [
+            {
+              "title": "The Rehearsal",
+              "year": "c. 1874"
+            },
+            {
+              "title": "Portrait of Edmond Duranty",
+              "year": "1879"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "city": "Copenhagen",
+      "country": "Denmark",
+      "museums": [
+        {
+          "name": "Ny Carlsberg Glyptotek",
+          "url": "https://glyptoteket.com/",
+          "works": [
+            {
+              "title": "Paintings and pastels by Degas"
+            },
+            {
+              "title": "Bronzes cast from his sculptures"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
