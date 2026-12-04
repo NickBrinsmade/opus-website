@@ -12,8 +12,8 @@ import { SITE } from '../lib/site';
     <h2>What we collect</h2>
     <ul>
       <li><strong>Account details:</strong> your email address, username and password (stored only in scrambled, hashed form by our login provider), plus anything you add to your profile, such as a display name and your curator character.</li>
-      <li><strong>Photos you take or choose to identify artwork.</strong> The photo is sent to our servers so Opus can work out which artwork it shows. A photo used only for a search is not kept. A photo you attach to a review, or send in with “Add this work”, is stored with that review or submission.</li>
-      <li><strong>Location, only while you use the app and only if you allow it.</strong> We use it to show art and museums near you, to help photo search pick the right artwork, to record museums you visit, to award badges you earn in person, and to note where a work you added was photographed. We don’t track your location in the background.</li>
+      <li><strong>Photos you take or choose to identify artwork.</strong> A photo used only to identify a work is not kept. A photo you attach to a review, or send in with “Add this work”, is stored with that review or submission.</li>
+      <li><strong>Location, only while you use the app and only if you allow it.</strong> We use it to show art and museums near you, to record museums you visit, to award badges you earn in person, and to note where a work you added was photographed. We don’t track your location in the background.</li>
       <li><strong>Things you post or save:</strong> reviews, ratings, replies, likes, collections, works you’re interested in, people you follow, and works you add.</li>
       <li><strong>Activity in the app:</strong> searches you run, museums you’ve visited and badges you’ve earned, so the app can show your history and progress.</li>
     </ul>
@@ -28,7 +28,7 @@ import { SITE } from '../lib/site';
     <h2>Who processes it for us</h2>
     <ul>
       <li><strong>Supabase:</strong> our database, login and file storage.</li>
-      <li><strong>Fly.io:</strong> runs the server that analyses photos for artwork recognition.</li>
+      <li><strong>Fly.io:</strong> cloud hosting for part of our service.</li>
       <li><strong>Resend:</strong> sends account emails.</li>
       <li><strong>Expo:</strong> delivers app updates.</li>
       <li><strong>Apple and Google:</strong> show the map, under their own privacy policies.</li>
