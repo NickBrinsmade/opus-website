@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+---
+<Base title="Delete your Opus account" description="How to delete your Opus account and what gets deleted.">
+  <article class="measure policy">
+    <h1 class="display">Delete your Opus account</h1>
+    <p class="updated">Opus for iPhone and Android</p>
+
+    <h2>In the app</h2>
+    <ol>
+      <li>Open Opus and go to the <strong>Profile</strong> tab.</li>
+      <li>Tap <strong>Delete account</strong>, then confirm.</li>
+    </ol>
+    <p>Your account is deleted straight away.</p>
+
+    <h2>Without the app</h2>
+    <p>Email <a href={`mailto:${SITE.email}?subject=Delete%20my%20Opus%20account`}>{SITE.email}</a> from the email address on your account, with the subject “Delete my Opus account”. We’ll delete it within 30 days and reply to confirm.</p>
+
+    <h2>What gets deleted</h2>
+    <p>Everything tied to your account, permanently: your login and email address, profile and curator character, reviews, replies and likes, review photos, collections, interests, follows, badges, museum visits, search history, and works you added, including their photos. We don’t keep a copy.</p>
+
+    <p>Read the full <a href="/app-privacy">app privacy policy</a>.</p>
+  </article>
+</Base>
+<style>
+  .policy { padding-top: 64px; }
+  h1 { font-size: 52px; margin: 0 0 6px; }
+  .updated { color: var(--ink-3); font-size: 14px; margin: 0 0 32px; }
+  h2 { font: 500 26px/1.2 var(--display); margin: 36px 0 10px; }
+  p, li { color: var(--ink-2); }
+</style>

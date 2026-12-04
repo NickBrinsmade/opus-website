@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+---
+<Base title="App privacy policy" description="What the Opus app collects, why, who processes it, and how to delete your account.">
+  <article class="measure policy">
+    <h1 class="display">App privacy policy</h1>
+    <p class="updated">Opus for iPhone and Android · Last updated December 3, 2026</p>
+
+    <p>This policy covers the Opus mobile app. The opus-mobile.com website has its own <a href="/privacy">website privacy notice</a>. Opus is made by Nick Brinsmade. Questions go to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+    <h2>What we collect</h2>
+    <ul>
+      <li><strong>Account details:</strong> your email address, username and password (stored only in scrambled, hashed form by our login provider), plus anything you add to your profile, such as a display name and your curator character.</li>
+      <li><strong>Photos you take or choose to identify artwork.</strong> The photo is sent to our servers so Opus can work out which artwork it shows. A photo used only for a search is not kept. A photo you attach to a review, or send in with “Add this work”, is stored with that review or submission.</li>
+      <li><strong>Location, only while you use the app and only if you allow it.</strong> We use it to show art and museums near you, to help photo search pick the right artwork, to record museums you visit, to award badges you earn in person, and to note where a work you added was photographed. We don’t track your location in the background.</li>
+      <li><strong>Things you post or save:</strong> reviews, ratings, replies, likes, collections, works you’re interested in, people you follow, and works you add.</li>
+      <li><strong>Activity in the app:</strong> searches you run, museums you’ve visited and badges you’ve earned, so the app can show your history and progress.</li>
+    </ul>
+    <p>Opus has no ads, no advertising trackers and no third-party analytics in the app. We don’t collect your contacts, messages or payment details.</p>
+
+    <h2>What other people can see</h2>
+    <p>Your username, profile, curator character, reviews, review photos, public collections, badges and the people you follow are visible to other Opus users, and may appear on share links you or others create (go.opus-mobile.com). Private collections are visible only to you. Your email address, location and the list of museums you’ve visited are never shown to other users.</p>
+
+    <h2>Why we use it</h2>
+    <p>Only to run Opus: to sign you in, recognize artwork, show your history, reviews and badges, and send you emails you need, such as account confirmation and password reset codes. We don’t sell your data, share it with advertisers, or use it to build an advertising profile.</p>
+
+    <h2>Who processes it for us</h2>
+    <ul>
+      <li><strong>Supabase:</strong> our database, login and file storage.</li>
+      <li><strong>Fly.io:</strong> runs the server that analyses photos for artwork recognition.</li>
+      <li><strong>Resend:</strong> sends account emails.</li>
+      <li><strong>Expo:</strong> delivers app updates.</li>
+      <li><strong>Apple and Google:</strong> show the map, under their own privacy policies.</li>
+    </ul>
+    <p>Data is sent over encrypted connections. These providers handle it on our behalf and may store it outside your country, including in the United States.</p>
+
+    <h2>How long we keep it</h2>
+    <p>For as long as you have an account. When you delete your account, your account and the data listed above are deleted straight away, including your uploaded photos.</p>
+
+    <h2 id="delete">Deleting your account</h2>
+    <p>In the app: <strong>Profile → Delete account</strong>. This permanently deletes your login, profile, reviews, replies, likes, collections, interests, follows, badges, museum visits, search history, works you added and every photo you uploaded. If you can’t get into the app, email <a href={`mailto:${SITE.email}?subject=Delete%20my%20Opus%20account`}>{SITE.email}</a> from the address on your account and we’ll delete it within 30 days. More on the <a href="/delete-account">delete your account</a> page.</p>
+
+    <h2>Your rights</h2>
+    <p>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> to see, correct, export or delete what we hold about you. You can also turn off camera, photo and location access at any time in your phone’s settings; Opus keeps working, with fewer features.</p>
+
+    <h2>Children</h2>
+    <p>Opus isn’t meant for children under 13, and we don’t knowingly collect their data. If you think a child has made an account, email us and we’ll delete it.</p>
+
+    <h2>Changes</h2>
+    <p>If we change this policy we’ll update the date above, and tell you in the app if the change is significant.</p>
+  </article>
+</Base>
+<style>
+  .policy { padding-top: 64px; }
+  h1 { font-size: 52px; margin: 0 0 6px; }
+  .updated { color: var(--ink-3); font-size: 14px; margin: 0 0 32px; }
+  h2 { font: 500 26px/1.2 var(--display); margin: 36px 0 10px; }
+  p, li { color: var(--ink-2); }
+</style>
