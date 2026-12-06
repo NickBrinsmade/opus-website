@@ -92,7 +92,7 @@
    "country": "Belgium",
    "museums": [
     {
-     "name": "Museum Mayer van den Bergh",
+     "name": "Museum Mayer van den Bergh (at the Maagdenhuis)",
      "url": "https://www.museummayervandenbergh.be/en",
      "works": [
       {
@@ -101,9 +101,12 @@
       },
       {
        "title": "The Twelve Proverbs",
-       "year": "1558"
+       "year": "1558",
+       "note": "Away for restoration.",
+       "tag": "limited"
       }
-     ]
+     ],
+     "note": "The museum building is closed until 2030; its highlights, including Dulle Griet, are shown at the nearby Maagdenhuis until September 2028. Book a time slot online."
     }
    ]
   },
