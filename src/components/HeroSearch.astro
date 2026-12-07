@@ -1,0 +1,225 @@
+---
+// Homepage search box: searches the live catalogue from the browser with the same public
+// key the app ships (row-level security decides what it can read). Results link to
+// go.opus-mobile.com share pages, which open the app when it's installed.
+// Calls the app's own RPCs: search_artists_by_text, search_institutions_by_text,
+// search_works_by_text; ranks works roughly like the app (title match tier, then fame).
+import { SUPABASE_URL, SUPABASE_KEY } from '../lib/site';
+---
+<div class="hs" data-hero-search data-url={SUPABASE_URL} data-key={SUPABASE_KEY}>
+  <label class="box">
+    <span class="icon" aria-hidden="true">⌕</span>
+    <span class="sr-only">Search artworks, artists and museums</span>
+    <input type="search" placeholder="A painting, an artist, a museum, a city…" autocomplete="off" spellcheck="false"
+           role="combobox" aria-expanded="false" aria-controls="hs-results" aria-autocomplete="list" />
+  </label>
+  <div class="panel" id="hs-results" role="listbox" hidden></div>
+</div>
+
+<script>
+  type Hit = { href: string; title: string; sub: string; img?: string | null; kind: string };
+  const SHARE = 'https://go.opus-mobile.com';
+  const fold = (v: unknown) => String(v ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const bare = (v: unknown) => fold(v).replace(/^(the|a|an|la|le|les|el|il|lo) /, '');
+  const esc = (v: unknown) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-hero-search]')) {
+    const base = `${root.dataset.url}/rest/v1`;
+    const headers = { apikey: root.dataset.key!, Authorization: `Bearer ${root.dataset.key}`, 'Content-Type': 'application/json' };
+    const input = root.querySelector('input')!;
+    const panel = root.querySelector<HTMLElement>('.panel')!;
+    let seq = 0;
+    let timer = 0;
+    let active = -1;
+
+    const rpc = async (fn: string, body: object, select = '') => {
+      const r = await fetch(`${base}/rpc/${fn}${select ? `?select=${select}` : ''}`, { method: 'POST', headers, body: JSON.stringify(body) });
+      return r.ok ? r.json() : [];
+    };
+    const get = async (path: string) => {
+      const r = await fetch(`${base}/${path}`, { headers });
+      return r.ok ? r.json() : [];
+    };
+
+    async function search(q: string): Promise<{ artists: Hit[]; museums: Hit[]; works: Hit[] }> {
+      const [artists, museums, works] = await Promise.all([
+        rpc('search_artists_by_text', { p_query: q, p_limit: 4 }),
+        rpc('search_institutions_by_text', { p_query: q }),
+        rpc('search_works_by_text', { p_query: q }, 'id,title,copyrighted,wikidata_qid,work_status,artist_id,artist_display_name,artists(canonical_name),institutions(canonical_name)'),
+      ]);
+      const ranked = (await rankWorks(q, works as any[])).slice(0, 6);
+      const ids = ranked.map((r) => r.w.id);
+      const imgs = ids.length
+        ? await get(`works_images?select=work_id,thumbnail_url,image_url&is_primary=eq.true&work_id=in.(${ids.join(',')})`)
+        : [];
+      // Non-Wikimedia images have no stored thumbnail; fall back to the display size.
+      const thumb = new Map((imgs as any[]).map((i) => [i.work_id, i.thumbnail_url ?? i.image_url]));
+      const workHits = ranked.map(({ w, curated }) => ({
+          kind: 'Work',
+          href: `${SHARE}/work/${w.id}`,
+          // Curated English title ("Mona Lisa") over the catalogue's own ("Portrait de Lisa…").
+          title: curated?.english_title || w.title || 'Untitled',
+          sub: [w.artists?.canonical_name ?? w.artist_display_name, w.institutions?.canonical_name].filter(Boolean).join(' · '),
+          // Copyrighted works: no picture on the public website.
+          img: w.copyrighted ? null : thumb.get(w.id),
+        }));
+      return {
+        artists: (artists as any[]).slice(0, 3).map((a) => ({
+          kind: 'Artist', href: `${SHARE}/artist/${a.artist_id}`, title: a.canonical_name,
+          sub: `${Number(a.work_count).toLocaleString()} works`, img: a.image_url,
+        })),
+        museums: (museums as any[]).slice(0, 3).map((m) => ({
+          kind: 'Museum', href: `${SHARE}/museum/${m.id}`, title: m.canonical_name,
+          sub: [m.city, m.country].filter(Boolean).join(', '), img: m.photo_thumb_url ?? null,
+        })),
+        works: workHits,
+      };
+    }
+
+    // The app's text-search ranking (opus-frontend lib/rankMatches.ts + textMatchTier in
+    // lib/globalSearch.ts), ported so both put the same work first: one row per Wikidata
+    // QID; curated masterpieces (masterpiece_overrides) first, then originals before
+    // studies/copies, the work's fame, its artist's fame, has-a-QID; then grouped by how
+    // well the title, curated title or an alias matches what was typed.
+    const STATUS: Record<string, number> = {
+      original: 0, unclassified: 1, study: 2, workshop_circle: 3, attributed: 4, after: 5, copy: 6, reproduction_medium: 7,
+    };
+    async function rankWorks(q: string, works: any[]) {
+      const byQid = new Map<string, any>();
+      const rows: any[] = [];
+      for (const w of works) {
+        if (!w.wikidata_qid) rows.push(w);
+        else if (!byQid.has(w.wikidata_qid)) byQid.set(w.wikidata_qid, w);
+      }
+      const deduped = [...byQid.values(), ...rows];
+      const qids = [...byQid.keys()];
+      const artistIds = [...new Set(deduped.map((w) => w.artist_id).filter((id) => id != null))];
+      const [over, art] = await Promise.all([
+        qids.length ? get(`masterpiece_overrides?select=wikidata_qid,sitelinks,title,english_title,aliases&wikidata_qid=in.(${qids.join(',')})`) : [],
+        artistIds.length ? get(`featured_artists_cache?select=artist_id,total_sitelinks&artist_id=in.(${artistIds.join(',')})`) : [],
+      ]);
+      const curatedBy = new Map((over as any[]).map((o) => [o.wikidata_qid, o]));
+      const artistFame = new Map((art as any[]).map((a) => [a.artist_id, a.total_sitelinks ?? 0]));
+      const target = fold(q);
+      const whole = (name: unknown) => !!target && ` ${fold(name)} `.includes(` ${target} `);
+      const tier = (w: any, c: any) => {
+        const aliases: string[] = String(c?.aliases ?? '').split(';').map((a) => a.trim()).filter(Boolean);
+        const titles = [w.title, c?.title, c?.english_title].filter(Boolean);
+        if ([...titles, ...aliases].some((n) => fold(n) === target)) return 0;
+        if (titles.some(whole) || whole(w.artists?.canonical_name ?? w.artist_display_name)) return 1;
+        if (aliases.some(whole)) return 2;
+        return 3;
+      };
+      return deduped
+        .map((w) => {
+          const curated = w.wikidata_qid ? curatedBy.get(w.wikidata_qid) : undefined;
+          return {
+            w, curated,
+            c: curated ? 0 : 1,
+            s: STATUS[w.work_status] ?? 1,
+            f: curated?.sitelinks ?? 0,
+            a: (w.artist_id != null && artistFame.get(w.artist_id)) || 0,
+            h: w.wikidata_qid ? 0 : 1,
+          };
+        })
+        .sort((x, y) => x.c - y.c || x.s - y.s || y.f - x.f || y.a - x.a || x.h - y.h)
+        .map((r, i) => ({ ...r, i, t: tier(r.w, r.curated) }))
+        .sort((x, y) => x.t - y.t || x.i - y.i);
+    }
+
+    const items = () => [...panel.querySelectorAll<HTMLAnchorElement>('a.hit')];
+    const setActive = (i: number) => {
+      const all = items();
+      active = Math.max(-1, Math.min(i, all.length - 1));
+      all.forEach((a, j) => a.setAttribute('aria-selected', String(j === active)));
+      if (active >= 0) all[active].scrollIntoView({ block: 'nearest' });
+    };
+    const open = (on: boolean) => { panel.hidden = !on; input.setAttribute('aria-expanded', String(on)); };
+
+    function render(q: string, r: { artists: Hit[]; museums: Hit[]; works: Hit[] }) {
+      const group = (label: string, hits: Hit[]) => hits.length ? `
+        <p class="glabel">${label}</p>
+        ${hits.map((h) => `
+          <a class="hit ${h.kind.toLowerCase()}" href="${esc(h.href)}" role="option" aria-selected="false" data-cta="home-search-${h.kind.toLowerCase()}">
+            <span class="thumb">${h.img ? `<img src="${esc(h.img)}" alt="" loading="lazy" />` : ''}</span>
+            <span class="txt"><b>${esc(h.title)}</b><small>${esc(h.sub)}</small></span>
+          </a>`).join('')}` : '';
+      // Best-matching group first: "louvre" leads with the museum, "vermeer" with the
+      // artist, "starry night" with the painting.
+      const fq = bare(q);
+      const whole = (name: string) => ` ${fold(name)} `.includes(` ${fq} `);
+      const score = (hits: Hit[]) => {
+        const t = hits[0]?.title;
+        if (!t) return 9;
+        if (bare(t) === fq) return 0;
+        if (bare(t).startsWith(`${fq} `)) return 0.5; // "Louvre Museum" for "louvre"
+        return whole(t) ? 1 : 3;
+      };
+      const groups: [string, Hit[], number][] = [
+        ['Works', r.works, score(r.works) + 0.2],
+        ['Museums', r.museums, score(r.museums) + 0.1],
+        ['Artists', r.artists, score(r.artists) + 0.15],
+      ];
+      groups.sort((x, y) => x[2] - y[2]);
+      const body = groups.map(([label, hits]) => group(label, hits)).join('');
+      panel.innerHTML = body
+        ? body + `<p class="more">More results, and photo search, in the app.</p>`
+        : `<p class="empty">Nothing found for “${esc(q)}”. Try an artist’s name or a museum.</p>`;
+      active = -1;
+      open(true);
+    }
+
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      const q = input.value.trim();
+      if (q.length < 2) { open(false); return; }
+      timer = window.setTimeout(async () => {
+        const my = ++seq;
+        panel.innerHTML = '<p class="empty">Searching…</p>';
+        open(true);
+        try {
+          const r = await search(q);
+          if (my === seq) render(q, r);
+        } catch {
+          if (my === seq) panel.innerHTML = '<p class="empty">Search isn’t available right now.</p>';
+        }
+      }, 280);
+    });
+    input.addEventListener('keydown', (e) => {
+      if (panel.hidden) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === 'Enter') {
+        const target = items()[active >= 0 ? active : 0];
+        if (target) { e.preventDefault(); target.click(); }
+      } else if (e.key === 'Escape') open(false);
+    });
+    input.addEventListener('focus', () => { if (panel.innerHTML && input.value.trim().length >= 2) open(true); });
+    document.addEventListener('click', (e) => { if (!root.contains(e.target as Node)) open(false); });
+  }
+</script>
+
+<style>
+  .hs { position: relative; width: 100%; text-align: left; }
+  .box { display: flex; align-items: center; gap: 12px; background: #fff; color: #222; border-radius: 14px; padding: 0 18px; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7); }
+  .icon { font-size: 22px; color: #888; }
+  input { flex: 1; min-width: 0; height: 58px; border: 0; font: 400 18px var(--sans); outline: none; background: none; color: #1a1514; }
+  input::placeholder { color: #8a8580; }
+  input::-webkit-search-cancel-button { filter: grayscale(1); }
+  .box:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--gilt) 60%, transparent), 0 18px 40px -18px rgba(0, 0, 0, 0.7); }
+
+  .panel {
+    position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 30; max-height: min(60vh, 520px); overflow-y: auto;
+    background: #1d1417; border: 1px solid #3a2a30; border-radius: 14px; padding: 8px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+  }
+  .panel :global(.glabel) { margin: 10px 10px 4px; font: 600 11px/1 var(--sans); text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); }
+  .panel :global(.hit) { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; }
+  .panel :global(.hit:hover), .panel :global(.hit[aria-selected='true']) { background: #2c1f24; }
+  .panel :global(.thumb) { flex: none; width: 44px; height: 44px; border-radius: 6px; overflow: hidden; background: #2c1f24; }
+  .panel :global(.artist .thumb), .panel :global(.museum .thumb) { border-radius: 50%; }
+  .panel :global(.thumb img) { width: 100%; height: 100%; object-fit: cover; }
+  .panel :global(.txt) { min-width: 0; display: flex; flex-direction: column; }
+  .panel :global(.txt b) { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .panel :global(.txt small) { font-size: 13px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .panel :global(.more), .panel :global(.empty) { margin: 8px 10px 6px; font-size: 13px; color: var(--ink-3); }
+</style>

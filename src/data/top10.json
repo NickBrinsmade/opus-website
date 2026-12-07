@@ -1,0 +1,101 @@
+{
+  "_note": "Homepage Top 10s. From masterpiece_works_cache (public-domain only), ranked by Wikipedia sitelinks = 'most famous'. Curated 2026-12-07: titles cleaned, L'Origine du monde and Drowning Girl (copyrighted) left out. Images are self-hosted by scripts/fetch-top10-images.mjs into public/img/top10/<id>.webp.",
+  "museums": [
+    { "name": "The Louvre", "city": "Paris", "id": 132, "guide": "the-louvre-in-one-visit", "works": [
+      ["fa88a4a4-044f-4fc6-8f7b-56de6f75d828", "Mona Lisa", "Leonardo da Vinci", "f/f9/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_natural_color.jpg", "where-is-the-mona-lisa"],
+      ["e7f3e159-a1c3-4978-9d34-fa410597477d", "Liberty Leading the People", "Eugène Delacroix", "0/02/La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg"],
+      ["9529111e-653c-4131-ba8f-409dc42c0b87", "The Raft of the Medusa", "Théodore Géricault", "1/15/JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg"],
+      ["f6e985ed-636f-442d-83fd-028d25eb7aa2", "The Oath of the Horatii", "Jacques-Louis David", "b/bd/Le_Serment_des_Horaces_-_Jacques-Louis_David_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3692_%3B_MR_1432.jpg"],
+      ["25c22c0d-00bb-4e63-9ab0-3292f591fc3e", "The Coronation of Napoleon", "Jacques-Louis David", "a/a0/Le_Sacre_de_Napol%C3%A9on_-_Jacques-Louis_David_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3699_%3B_MR_1437.jpg"],
+      ["7b03c0e8-f36c-4a3f-bcb4-ec98c1878381", "Mesha Stele", "Moab, c. 840 BC", "c/c5/F4171_Louvre_stele_de_Mesha_AO5066_rwk.jpg"],
+      ["1d38d896-b1f1-403d-a71c-63c165ab6bac", "Saint John the Baptist", "Leonardo da Vinci", "b/b8/Leonardo_da_Vinci_-_Saint_John_the_Baptist_C2RMF_retouched.jpg"],
+      ["2a338ece-7f68-4f7b-9263-57c2b8061d74", "La Belle Ferronnière", "Leonardo da Vinci", "4/4d/La_Belle_Ferroni%C3%A8re_-_Google_Arts.jpg"],
+      ["3bb93ecc-cc15-4795-808e-8d66bea6b389", "Grande Odalisque", "Jean-Auguste-Dominique Ingres", "d/df/La_grande_odalisque_-_Jean-Auguste_Dominique_Ingres_-_Mus%C3%A9e_du_Louvre_Peintures_RF_1158.jpg"],
+      ["9b15baa1-95e4-49fe-9e2b-c4d9d6398c6b", "The Astronomer", "Johannes Vermeer", "0/0e/Johannes_Vermeer_-_The_Astronomer_-_WGA24685.jpg"]
+    ]},
+    { "name": "The Met", "city": "New York", "id": 16037, "guide": "the-met-in-one-visit", "works": [
+      ["048bcbf6-4169-4d39-b5fe-bd40d5e2fc41", "View of Toledo", "El Greco", "0/02/El_Greco_View_of_Toledo.jpg"],
+      ["093a8e10-609a-41ff-95d0-e8e6e3c520b2", "Madame X", "John Singer Sargent", "1/18/Sargent_MadameX.jpeg"],
+      ["0f068784-9005-4c63-9780-631ba91cf429", "Washington Crossing the Delaware", "Emanuel Leutze", "9/95/Washington_Crossing_the_Delaware_by_Emanuel_Leutze%2C_MMA-NYC%2C_1851.jpg"],
+      ["0fd66c1e-e5b2-409c-9f0a-ef649f36d204", "The Harvesters", "Pieter Bruegel the Elder", "0/05/Pieter_Bruegel_the_Elder-_The_Harvesters_-_Google_Art_Project.jpg"],
+      ["64a821ca-c842-4d43-a13b-45d7524fa295", "Woman with a Water Jug", "Johannes Vermeer", "5/55/Jan_Vermeer_van_Delft_019.jpg"],
+      ["a63813fb-1c9b-4f52-9963-57e36202ca23", "Woman with a Parrot", "Gustave Courbet", "e/e2/Woman_with_a_Parrot_MET_DT43.jpg"],
+      ["b9078694-be1c-4ea4-93a8-be9c7e7cd703", "Aristotle with a Bust of Homer", "Rembrandt", "b/b0/Rembrandt_-_Aristotle_with_a_Bust_of_Homer_-_WGA19232.jpg"],
+      ["cc2f40da-327d-449f-9e88-d169fe71cf7b", "Garden at Sainte-Adresse", "Claude Monet", "a/a0/Claude_Monet_-_Jardin_%C3%A0_Sainte-Adresse.jpg"],
+      ["c45d0b8e-2bbe-4610-889f-c335ce9dce55", "The Musicians", "Caravaggio", "8/80/The_Musicians_MET_DP-687-001.jpg"],
+      ["042e9e5e-c441-41fa-9de4-c2cb8f3e7449", "A Maid Asleep", "Johannes Vermeer", "2/2f/Vermeer_young_women_sleeping.jpg"]
+    ]},
+    { "name": "MoMA", "city": "New York", "id": 18535, "works": [
+      ["96254062-3e44-42b5-b829-3697c7109ab9", "The Starry Night", "Vincent van Gogh", "6/66/VanGogh-starry_night_ballance1.jpg", "where-is-the-starry-night"],
+      ["9604cfea-ed31-40d4-88f2-31536016137a", "The Sleeping Gypsy", "Henri Rousseau", "0/06/La_Boh%C3%A9mienne_endormie.jpg"],
+      ["bb4d9dbe-8826-42ef-82cb-539ab8a6cdd0", "Broadway Boogie Woogie", "Piet Mondrian", "3/30/Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg"],
+      ["05b2bf19-807c-4f75-b837-014d5e0cebd4", "White on White", "Kazimir Malevich", "4/4c/White_on_White_%28Malevich%2C_1918%29.png"],
+      ["de1af497-7492-4c3c-8519-76f8aa2e9ff7", "The City Rises", "Umberto Boccioni", "b/b4/The_City_Rises_by_Umberto_Boccioni_1910.jpg"],
+      ["f6683ff6-0905-419b-9bd6-ca033aac3445", "The Dream", "Henri Rousseau", "1/16/Henri_Rousseau_005.jpg"],
+      ["1ae5de65-a6b8-4b0f-b3bb-b514924b4a26", "House by the Railroad", "Edward Hopper", "b/b4/The_House_by_the_Railroad_by_Edward_Hopper_1925.jpg"],
+      ["e054cb24-7ced-4a48-befb-6244fd6120fe", "Hope II", "Gustav Klimt", "7/7c/Gustav_Klimt_-_Hope%2C_II_-_Google_Art_Project.jpg"],
+      ["27392393-463d-4fd0-8d7b-953a8bfb3977", "The Song of Love", "Giorgio de Chirico", "1/16/Giorgio_de_Chirico_-_Chant_d%27amour.jpg"],
+      ["60e453dd-b55a-45de-be0b-1498a4d28143", "The Red Studio", "Henri Matisse", "e/ef/L%27Atelier_rouge%2C_par_Henri_Matisse.jpg"]
+    ]},
+    { "name": "The National Gallery", "city": "London", "id": 14053, "works": [
+      ["f7086ffa-9ba9-48be-bac7-9d9b7c36d8fa", "The Arnolfini Portrait", "Jan van Eyck", "3/33/Van_Eyck_-_Arnolfini_Portrait.jpg"],
+      ["504ff084-c945-4c0b-9dbb-b1845007a78d", "The Ambassadors", "Hans Holbein the Younger", "8/88/Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg"],
+      ["3434a205-e5ef-4de2-b3a0-b71b915c6bb3", "The Rokeby Venus", "Diego Velázquez", "8/80/Diego_Vel%C3%A1zquez_-_Rokeby_Venus.jpg"],
+      ["00254b94-9148-4cb2-a632-b90f351dc0de", "The Hay Wain", "John Constable", "5/5e/John_Constable_-_The_Hay_Wain_%281821%29.jpg"],
+      ["7f510535-bdf0-4920-a8e3-29f4b6b8ddd3", "Supper at Emmaus", "Caravaggio", "5/5c/Caravaggio_-_Supper_at_Emmaus_-_National_Gallery_London.jpeg"],
+      ["b6d471c4-2091-4f68-bb5d-4860f88d3d74", "Venus and Mars", "Sandro Botticelli", "7/7d/Venus_and_Mars.jpg"],
+      ["5b2bd683-a8f2-41d8-a918-7101741e1dea", "Rain, Steam and Speed", "J. M. W. Turner", "9/96/Turner_-_Rain%2C_Steam_and_Speed_-_National_Gallery_file.jpg"],
+      ["b47698a9-81c6-40a9-b35d-3ac34b3fe50f", "Belshazzar’s Feast", "Rembrandt", "0/0e/Rembrandt-Belsazar.jpg"],
+      ["ba878f24-c7e7-45f8-8b39-4b9a1e9f2110", "An Experiment on a Bird in the Air Pump", "Joseph Wright of Derby", "2/22/An_Experiment_on_a_Bird_in_an_Air_Pump_by_Joseph_Wright_of_Derby%2C_1768.jpg"],
+      ["bb31e7b4-0420-4270-abd7-25d761be796b", "Music in the Tuileries", "Édouard Manet", "9/94/MANET_-_M%C3%BAsica_en_las_Tuller%C3%ADas_%28National_Gallery%2C_Londres%2C_1862%29.jpg"]
+    ]},
+    { "name": "Musée d’Orsay", "city": "Paris", "id": 55, "works": [
+      ["caa30e82-3bcc-4ef5-a444-2f0af6f47df4", "Luncheon on the Grass", "Édouard Manet", "9/90/Edouard_Manet_-_Luncheon_on_the_Grass_-_Google_Art_Project.jpg"],
+      ["da7429fa-cb22-45c7-92a7-a91ca9646084", "Bal du moulin de la Galette", "Pierre-Auguste Renoir", "6/6f/Renoir%2C_Pierre-Auguste_-_Dance_at_Le_Moulin_de_la_Galette%2C_1876.jpg"],
+      ["0eb10d4e-523c-4315-863f-477067f8d1b3", "Olympia", "Édouard Manet", "5/5c/Edouard_Manet_-_Olympia_-_Google_Art_Project_3.jpg"],
+      ["1d497687-49f3-4dab-8e1d-276c1daa0f81", "Starry Night Over the Rhône", "Vincent van Gogh", "0/01/Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"],
+      ["48ecac74-32d4-4cd7-91e9-2b28f2ba37c1", "The Church at Auvers", "Vincent van Gogh", "a/ad/Vincent_van_Gogh_-_The_Church_in_Auvers-sur-Oise%2C_View_from_the_Chevet_-_Google_Art_Project.jpg"],
+      ["64890452-7d10-4286-99a0-4378f430eb1f", "The Birth of Venus", "William-Adolphe Bouguereau", "b/bb/William-Adolphe_Bouguereau_%281825-1905%29_-_The_Birth_of_Venus_%281879%29.jpg"],
+      ["8aae5b2a-d810-4aa8-aef8-fb87cf10c347", "A Burial at Ornans", "Gustave Courbet", "5/50/Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project.jpg"],
+      ["3783e2b6-0739-4780-b729-49df504de90c", "Whistler’s Mother", "James McNeill Whistler", "1/1b/Whistlers_Mother_high_res.jpg"],
+      ["022280cd-9fdf-4d5a-a736-b46b6ab6dfd0", "The Painter’s Studio", "Gustave Courbet", "a/a4/Courbet_LAtelier_du_peintre.jpg"],
+      ["9a695e76-ce50-4b06-a685-f24bcf0e7911", "L’Absinthe", "Edgar Degas", "e/e8/Edgar_Degas_-_In_a_Caf%C3%A9_-_Google_Art_Project_2.jpg"]
+    ]},
+    { "name": "The Prado", "city": "Madrid", "id": 57, "works": [
+      ["279b6249-b56e-4724-8275-161588279bc2", "Las Meninas", "Diego Velázquez", "3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg"],
+      ["1a0ffba4-e8ff-4fba-8388-daa26bc6d0fc", "The Garden of Earthly Delights", "Hieronymus Bosch", "6/62/The_Garden_of_Earthly_Delights_by_Bosch_High_Resolution_2.jpg"],
+      ["6186ccd5-5a24-418b-a7b6-c40627e9ee99", "La maja desnuda", "Francisco Goya", "7/74/Maja_desnuda_%28museo_del_Prado%29.jpg"],
+      ["bd7b186b-e329-4035-b583-dbf7a5af0a52", "The Third of May 1808", "Francisco Goya", "3/3f/Francisco_de_Goya_y_Lucientes_-_Los_fusilamientos_del_tres_de_mayo_-_1814.jpg"],
+      ["9bd80abd-318b-4eaf-8eab-0c6c0151ea10", "Saturn Devouring His Son", "Francisco Goya", "8/82/Francisco_de_Goya%2C_Saturno_devorando_a_su_hijo_%281819-1823%29.jpg"],
+      ["bb0dd90f-fc70-465c-9366-a35357029e42", "The Surrender of Breda", "Diego Velázquez", "8/8e/Velazquez-The_Surrender_of_Breda.jpg"],
+      ["04cdf06c-6bf9-4155-8bdd-a605cf7b9eff", "The Triumph of Death", "Pieter Bruegel the Elder", "b/b3/The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg"],
+      ["5b6e5125-f0a4-40cf-9cfd-a9b320d2e99b", "Las Hilanderas", "Diego Velázquez", "a/a3/Velazquez-las_hilanderas.jpg"],
+      ["91442c17-90fd-4343-9936-1d82eff8e792", "Charles IV of Spain and His Family", "Francisco Goya", "7/74/La_familia_de_Carlos_IV%2C_por_Francisco_de_Goya.jpg"],
+      ["e71b2ab8-544e-40dc-a334-e32f03ebf79c", "La maja vestida", "Francisco Goya", "a/a6/Goya_Maja_ubrana2.jpg"]
+    ]},
+    { "name": "The Uffizi", "city": "Florence", "id": 69, "works": [
+      ["deef38a6-2401-42ca-a02b-a34b0c2a17c1", "Venus of Urbino", "Titian", "3/34/Tiziano%27s_Venere_di_Urbino_%28from_The_History_BLog%29.jpg"],
+      ["df0c0b49-e427-4c56-8690-0807e1341d97", "Adoration of the Magi", "Leonardo da Vinci", "f/f6/Leonardo_da_Vinci%2C_Adoration%2C_c1481%2C_Uffizi.jpg"],
+      ["5c0d2e67-fc73-4f6f-a5b4-0747509a2cef", "Doni Tondo", "Michelangelo", "4/44/Tondo_Doni_2015.png"],
+      ["f09b02b9-ffb0-4ad6-9444-dd5e99e1d2e9", "The Baptism of Christ", "Verrocchio and Leonardo", "c/cc/Verrocchio_and_Leonardo%2C_Baptism_of_Christ%2C_c1470-75%2C_Uffizi.jpg"],
+      ["ff8ac788-433b-4f34-8980-175fcf5273c2", "Medusa", "Caravaggio", "1/15/Caravaggio_-_Medusa_-_Google_Art_Project.jpg"],
+      ["1f7768de-5cd7-4d2c-b064-4467c8c9732a", "Bacchus", "Caravaggio", "9/96/Baco%2C_por_Caravaggio.jpg"],
+      ["4b0ebd57-ec1e-4dda-a732-80a24e6f26cc", "Adoration of the Magi", "Sandro Botticelli", "5/5a/Zanobi-Altar.jpg"],
+      ["ab960021-2a81-4075-937b-be2f95311c52", "Madonna with the Long Neck", "Parmigianino", "7/70/Parmigianino_-_Madonna_and_Child_with_Angels%2C_known_as_the_Madonna_with_the_Long_Neck.jpg"],
+      ["fd9a542e-cb1e-4cfe-a8f5-f87178146df4", "Self-portrait", "Raphael", "f/f6/Raffaello_Sanzio.jpg"],
+      ["d9390a24-f29a-4c74-838b-8825522e2211", "Portrait of Leo X", "Raphael", "5/5a/Portrait_of_Pope_Leo_X_and_his_cousins%2C_cardinals_Giulio_de%27_Medici_and_Luigi_de%27_Rossi_%28by_Raphael%29.jpg"]
+    ]},
+    { "name": "Art Institute of Chicago", "city": "Chicago", "id": 16996, "works": [
+      ["609c3d98-c2f0-4b1a-8e37-fe403f33a9f5", "American Gothic", "Grant Wood", "f/f7/Grant_Wood_-_American_Gothic_%281930%29.jpg"],
+      ["37fa242d-b805-40a4-9d87-b00a9ef6c381", "A Sunday on La Grande Jatte", "Georges Seurat", "7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg"],
+      ["ae60c17a-9361-4eb2-a0c0-0946233afc34", "Paris Street; Rainy Day", "Gustave Caillebotte", "b/bf/Gustave_Caillebotte_-_Paris_Street%2C_Rainy_Day_-_1964.336_-_Art_Institute_of_Chicago.jpg"],
+      ["bda00cd8-bdd8-4518-80a5-3d6834d8ee82", "Two Sisters", "Pierre-Auguste Renoir", "1/1d/Pierre-Auguste_Renoir_-_Two_Sisters_%28On_the_Terrace%29_-_1933.455_-_Art_Institute_of_Chicago.jpg"],
+      ["45d1ad45-9bb7-43d1-b365-8edf19c5f60b", "At the Moulin Rouge", "Henri de Toulouse-Lautrec", "1/10/Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_1928.610_-_Art_Institute_of_Chicago.jpg"],
+      ["95d5953e-e5fe-4de3-a41a-66325ec262c1", "The Child’s Bath", "Mary Cassatt", "7/72/Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg"],
+      ["bb604d18-c4cd-4fc9-aab6-efc50565b54c", "The Basket of Apples", "Paul Cézanne", "3/38/Paul_C%C3%A9zanne_-_The_Basket_of_Apples_-_1926.252_-_Art_Institute_of_Chicago.jpg"],
+      ["15860e61-d5cf-4753-a100-6c0d6d5fd921", "Jacques and Berthe Lipchitz", "Amedeo Modigliani", "c/cf/Amedeo_Modigliani_-_Jacques_and_Berthe_Lipchitz_-_Google_Art_Project.jpg"],
+      ["f57db89e-521c-431d-83bb-65fdf90952a2", "The Millinery Shop", "Edgar Degas", "8/8c/Edgar_Degas_-_The_Millinery_Shop_-_Google_Art_Project.jpg"],
+      ["374695aa-ebd8-44b0-860b-668c4bafd590", "The Races at Longchamp", "Édouard Manet", "e/eb/%C3%89douard_Manet_-_The_Races_at_Longchamp_-_1922.424_-_Art_Institute_of_Chicago.jpg"]
+    ]}
+  ]
+}

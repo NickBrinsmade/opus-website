@@ -4,7 +4,7 @@
 // curated data in src/data/where-to-see/*.json. New guides appear here
 // automatically.
 import Base from '../layouts/Base.astro';
-import InlineCta from '../components/InlineCta.astro';
+import EndCta from '../components/EndCta.astro';
 import { allGuides } from '../lib/guides';
 import { url } from '../lib/site';
 
@@ -61,10 +61,9 @@ const itemList = {
   itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(url(`/guides/${r.id}/`), Astro.site).href, name: r.artist })),
 };
 ---
-<Base title={title} description={description} jsonLd={[itemList]}>
+<Base title={title} description={description} jsonLd={[itemList]} theme="dark">
   <header class="head wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/')}>Home</a><span>/</span><a href={url('/guides/')}>Guides</a></nav>
-    <p class="eyebrow">Series</p>
     <h1 class="display">Where to see the great artists</h1>
     <p class="lede">Where each painter’s work hangs today, checked against museum data and curated by hand: forgeries, copies, lost works and old owners removed. Pick an artist, or a city you’re visiting.</p>
   </header>
@@ -100,18 +99,19 @@ const itemList = {
     </section>
   )}
 
-  <div class="measure">
-    <InlineCta placement="where-to-see-hub" heading="Find the masterpieces wherever you are" body="Opus shows you the masterpieces in the museums near you, tells you what you’re looking at from a photo, and lets you save the works you want to see. We’re inviting testers now." />
+  <div class="wrap">
+    <EndCta placement="where-to-see-hub" heading="Find the masterpieces wherever you are."
+      body="Opus shows you the masterpieces in the museums near you, tells you what you’re looking at from a photo, and lets you save the works you want to see. Free on iPhone today; Android by invite." />
   </div>
 </Base>
 <style>
   .head { padding-top: 56px; padding-bottom: 8px; }
   .crumbs { font: 500 14px/1 var(--sans); color: var(--ink-3); display: flex; gap: 8px; margin-bottom: 20px; }
   .crumbs a { color: inherit; }
-  h1 { font-size: clamp(40px, 6.5vw, 70px); margin: 10px 0 14px; }
+  h1 { font-size: clamp(40px, 6.5vw, 70px); margin: 10px 0 14px; color: #fff; }
   .lede { font-size: 19px; color: var(--ink-2); max-width: 38em; margin: 0; }
   .block { padding-top: 44px; }
-  .block h2 { font-size: 30px; margin: 0 0 16px; }
+  .block h2 { font-size: 30px; margin: 0 0 16px; color: #fff; }
   .artists { width: 100%; border-collapse: collapse; font-size: 17px; }
   .artists th, .artists td { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
   .artists thead th { font: 600 13px/1.2 var(--sans); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-3); }

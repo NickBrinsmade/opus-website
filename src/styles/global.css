@@ -51,6 +51,21 @@
   }
 }
 
+/* Forced dark (oxblood-black), used by the homepage Top 10s. Same tokens as the
+   system dark mode, tinted toward the brand oxblood. */
+html.theme-dark {
+  --paper: #120b0d;
+  --paper-2: #1c1214;
+  --card: #22161a;
+  --ink: #f3ebe2;
+  --ink-2: #c4b6aa;
+  --ink-3: #8f8178;
+  --rule: #33232a;
+  --link: #e9c977;
+  --focus: #7fa6e8;
+  color-scheme: dark;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
 body {

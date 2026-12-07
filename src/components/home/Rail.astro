@@ -1,0 +1,142 @@
+---
+// A titled horizontal row, like the app's Home rails; used on the homepage, the beta page
+// and the guides. Items are <li>s passed in the slot (give each style="--i:N" for the
+// staggered entrance). Optional `more` link sits under the title.
+interface Props { title: string; sub?: string; id?: string; more?: { href: string; label: string } }
+const { title, sub, id, more } = Astro.props;
+---
+<section class="rail" data-shelf aria-label={title} id={id}>
+  <div class="head">
+    <div>
+      <h2>{title}</h2>
+      {sub && <p>{sub}</p>}
+      {more && <a class="more" href={more.href}>{more.label}</a>}
+    </div>
+    <div class="arrows">
+      <button type="button" data-prev aria-label={`Scroll ${title} left`}>‹</button>
+      <button type="button" data-next aria-label={`Scroll ${title} right`}>›</button>
+    </div>
+  </div>
+  <ol><slot /></ol>
+</section>
+
+<script>
+  // Arrow buttons for mouse users; touch users just swipe.
+  for (const rail of document.querySelectorAll<HTMLElement>('[data-shelf]')) {
+    const list = rail.querySelector<HTMLElement>('ol')!;
+    const prev = rail.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = rail.querySelector<HTMLButtonElement>('[data-next]')!;
+    const step = () => Math.max(300, list.clientWidth * 0.8);
+    const sync = () => {
+      prev.disabled = list.scrollLeft < 8;
+      next.disabled = list.scrollLeft + list.clientWidth > list.scrollWidth - 8;
+    };
+    prev.addEventListener('click', () => list.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => list.scrollBy({ left: step(), behavior: 'smooth' }));
+    list.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync, { passive: true });
+    sync();
+  }
+
+  // Auto-scroll: each row drifts slowly left on its own and loops seamlessly (its items are
+  // cloned once, inert, and the scroll position wraps by one set's width). Keeps moving
+  // under the mouse (pausing on hover froze whichever row the cursor sat on); yields while
+  // touched, focused or scrolled by hand, off screen and in background tabs, resuming a few
+  // seconds after the visitor lets go. Off for reduced motion and rows that already fit.
+  const SPEED = 28; // px per second
+  const RESUME_MS = 2500;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    for (const rail of document.querySelectorAll<HTMLElement>('[data-shelf]')) {
+      const list = rail.querySelector<HTMLElement>('ol')!;
+      const items = [...list.children] as HTMLElement[];
+      if (!items.length || list.scrollWidth <= list.clientWidth + 40) continue;
+      for (const li of items) {
+        const c = li.cloneNode(true) as HTMLElement;
+        c.setAttribute('aria-hidden', 'true');
+        c.inert = true;
+        c.style.setProperty('--i', '0');
+        list.append(c);
+      }
+      list.classList.add('auto');
+      const setW = () => (list.children[items.length] as HTMLElement).offsetLeft - items[0].offsetLeft;
+      let pos = list.scrollLeft;
+      let paused = false;
+      let visible = false;
+      let resumeAt = 0;
+      let last = 0;
+      let setTo = -1; // where we last put it, to tell our own scroll events from the visitor's
+      const hold = () => { paused = true; };
+      const release = () => { paused = false; resumeAt = performance.now() + RESUME_MS; };
+      list.addEventListener('touchstart', hold, { passive: true });
+      list.addEventListener('touchend', release, { passive: true });
+      // Keyboard focus only: a mouse click on an arrow focuses it too, and must not freeze the row.
+      rail.addEventListener('focusin', (e) => { if ((e.target as HTMLElement).matches(':focus-visible')) hold(); });
+      rail.addEventListener('focusout', () => { if (paused) release(); });
+      rail.querySelectorAll('[data-prev],[data-next]').forEach((b) => b.addEventListener('click', () => { resumeAt = performance.now() + RESUME_MS; }));
+      list.addEventListener('scroll', () => {
+        if (Math.abs(list.scrollLeft - setTo) < 2) return;
+        pos = list.scrollLeft; // the visitor scrolled (wheel, swipe, arrows): carry on from there
+        resumeAt = Math.max(resumeAt, performance.now() + RESUME_MS);
+      }, { passive: true });
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(rail);
+      const tick = (t: number) => {
+        const dt = last ? Math.min(t - last, 64) : 0;
+        last = t;
+        if (visible && !paused && !document.hidden && t >= resumeAt) {
+          const w = setW();
+          pos += (SPEED * dt) / 1000;
+          if (pos >= w) pos -= w;
+          list.scrollLeft = pos;
+          setTo = list.scrollLeft;
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  }
+
+  // Rows slide in, item by item, the first time they scroll into view. Only armed when
+  // JS runs and motion is allowed, so the rows are never left hidden.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { threshold: 0.15 });
+    for (const rail of document.querySelectorAll<HTMLElement>('[data-shelf]')) {
+      rail.classList.add('anim');
+      io.observe(rail);
+    }
+  }
+</script>
+
+<style>
+  .rail { --edge: max(20px, calc((100vw - var(--wrap)) / 2 + 20px)); padding: 34px 0 14px var(--edge); scroll-margin-top: 70px; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding-right: var(--edge); margin-bottom: 16px; }
+  h2 { margin: 0; font: 500 clamp(30px, 3.4vw, 44px)/1.1 var(--display); color: #fff; }
+  .head p { margin: 6px 0 0; color: var(--ink-3); font-size: 15px; }
+  .more { display: inline-block; margin-top: 6px; font: 600 14px var(--sans); color: var(--gilt); text-decoration: none; }
+  .more:hover { text-decoration: underline; }
+  .arrows { display: flex; gap: 8px; flex: none; }
+  .arrows button {
+    width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rule); background: var(--card);
+    color: var(--ink); font: 400 24px/1 var(--sans); cursor: pointer; padding-bottom: 3px;
+  }
+  .arrows button:hover:not(:disabled) { border-color: var(--gilt); color: var(--gilt); }
+  .arrows button:disabled { opacity: 0.3; cursor: default; }
+  @media (hover: none) { .arrows { display: none; } }
+  ol {
+    list-style: none; display: flex; align-items: flex-start; gap: 18px; margin: 0; padding: 6px var(--edge) 10px 0;
+    overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+  }
+  ol::-webkit-scrollbar { display: none; }
+  /* Snapping would fight the continuous drift. */
+  ol:global(.auto) { scroll-snap-type: none; }
+  ol > :global(li) { flex: none; scroll-snap-align: start; }
+
+  .rail:global(.anim) ol > :global(li) { opacity: 0; transform: translateX(28px); }
+  .rail:global(.anim.in) ol > :global(li) {
+    opacity: 1; transform: none;
+    transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+  @media (max-width: 640px) { .rail { --edge: 16px; } }
+</style>

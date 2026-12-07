@@ -1,0 +1,37 @@
+---
+// The dimmed, slowly drifting wall of famous paintings behind a hero headline (homepage,
+// beta page). Sits absolutely inside a position:relative parent and clips itself, so a
+// dropdown in the hero can still overflow. Images: src/data/top10.json, self-hosted by
+// scripts/fetch-top10-images.mjs.
+import { url } from '../lib/site';
+import top10 from '../data/top10.json';
+import sizes from '../data/top10-sizes.json';
+
+interface Props { rows?: number }
+const { rows = 6 } = Astro.props;
+const H = 150;
+const w = (id: string) => {
+  const s = (sizes as Record<string, number[]>)[id];
+  return s ? Math.round((s[0] / s[1]) * H) : Math.round(H * 0.75);
+};
+// The first few of each museum, interleaved, so neighbours come from different museums.
+const ids = Array.from({ length: rows }, (_, i) => i).flatMap((i) => top10.museums.map((m) => m.works[i][0] as string));
+---
+<div class="bg" aria-hidden="true">
+  <div class="mosaic">
+    {ids.map((id) => <img src={url(`/img/top10/${id}.webp`)} alt="" width={w(id)} height={H} decoding="async" />)}
+  </div>
+</div>
+
+<style>
+  .bg { position: absolute; inset: 0; overflow: hidden; }
+  .mosaic {
+    position: absolute; inset: -60px -40px; display: flex; flex-wrap: wrap; gap: 10px; align-content: center; justify-content: center;
+    transform: rotate(-4deg) scale(1.08); opacity: 0.4; filter: saturate(0.85);
+    animation: drift 60s ease-in-out infinite alternate;
+  }
+  @keyframes drift { to { transform: rotate(-4deg) scale(1.08) translateX(-60px); } }
+  .mosaic img { height: 150px; width: auto; border-radius: 6px; }
+  .bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(62% 58% at 50% 50%, rgba(18, 11, 13, 0.62), var(--paper) 92%); }
+  @media (max-width: 520px) { .mosaic img { height: 100px; } }
+</style>

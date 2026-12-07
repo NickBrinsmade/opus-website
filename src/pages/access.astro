@@ -1,45 +1,64 @@
 ---
+// Get the beta. Same dark ground and painting wall as the homepage, the form front and
+// centre, then the app itself: real screens from the beta in a row, and real reviews
+// testers wrote (public_home_feed, see src/lib/homeFeed.ts). No steps / stats / cards.
 import Base from '../layouts/Base.astro';
 import AccessForm from '../components/AccessForm.astro';
+import Mosaic from '../components/Mosaic.astro';
 import Phone from '../components/Phone.astro';
-import { STATS, TESTFLIGHT_URL } from '../lib/site';
+import Rail from '../components/home/Rail.astro';
+import ReviewTile from '../components/home/ReviewTile.astro';
+import { loadHomeFeed } from '../lib/homeFeed';
+
+const feed = await loadHomeFeed([]);
+const screens = [
+  { screen: 'camera', cap: 'Point it at a painting.', alt: 'The Opus camera framing The Starry Night' },
+  { screen: 'results', cap: 'Get its name and other information.', alt: 'Photo search results with The Starry Night as the top match' },
+  { screen: 'work', cap: 'Read about it and see other people’s thoughts.', alt: 'The Starry Night’s page in Opus with recent reviews' },
+  { screen: 'review', cap: 'Converse with other enthusiasts.', alt: 'A five-star review of The Starry Night with replies' },
+  { screen: 'home', cap: 'Masterpieces, reviews and exhibits near you.', alt: 'The Opus home screen' },
+  { screen: 'map', cap: 'See what’s on around you.', alt: 'The Opus map of museums in New York' },
+  { screen: 'place', cap: 'Every museum’s highlights and shows.', alt: 'The Metropolitan Museum of Art in Opus' },
+  { screen: 'profile', cap: 'Create collections and earn badges.', alt: 'An Opus profile with badges and collections' },
+  { screen: 'badge', cap: 'Earn gear for your Curator.', alt: 'A new badge unlocking a sun hat for the Curator' },
+];
 ---
-<Base title="Get the Opus beta" description="Opus is in testing on iPhone and Android. Join on iPhone through TestFlight today, or leave your email for an Android invite.">
-  <section class="access-page ground">
-    <div class="wrap grid">
-      <div>
-        <p class="eyebrow">Early access</p>
-        <h1 class="display">Try the Opus beta.</h1>
-        <p class="lede">On iPhone you can join right now through TestFlight. On Android, leave your email and we’ll send you an invite. We’re letting Android testers in every week.</p>
-        <AccessForm placement="access-page" tone="dark" />
-        <ol class="what">
-          <li><strong>iPhone:</strong> install Apple’s free TestFlight app, then <a href={TESTFLIGHT_URL} target="_blank" rel="noopener">open our TestFlight link</a> on your phone. Opus installs like any other app.</li>
-          <li><strong>Android:</strong> you’ll get a Google Play testing link. Opt in with the Google account you use on your phone, then install Opus from the Play Store.</li>
-          <li><strong>In return:</strong> use it at a museum or two, and tell us what broke. That’s it.</li>
-        </ol>
-      </div>
-      <div class="phones" aria-hidden="true">
-        <Phone screen="home" alt="" width={240} eager class="a1" />
-        <Phone screen="profile" alt="" width={240} eager class="a2" />
-      </div>
+<Base title="Get the Opus beta" description="Opus is in testing on iPhone and Android. Join on iPhone through TestFlight today, or leave your email for an Android invite." theme="dark">
+  <section class="hero">
+    <Mosaic rows={5} />
+    <div class="hero-in">
+      <h1>Get the beta.</h1>
+      <p class="lede">Opus is free. Join the TestFlight link or enter your Google Play email address and we’ll give you access.</p>
+      <AccessForm placement="access-page" tone="dark" />
     </div>
   </section>
-  <section class="measure facts">
-    <p>Opus already knows {STATS.works}+ works by {STATS.artists}+ artists across {STATS.museums}+ museums and collections, and about {STATS.recognizable} of them can be recognized from a photo.</p>
-  </section>
+
+  <Rail title="The app itself" sub="Some screenshots showing basic functionality">
+    {screens.map((s, i) => (
+      <li style={`--i:${i}`}>
+        <figure class="shot">
+          <Phone screen={s.screen} alt={s.alt} width={220} />
+          <figcaption>{s.cap}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </Rail>
+
+  {feed.topReviews.length > 0 && (
+    <Rail title="Real logs written by our users" sub="Reviews written in the beta, liked and replied to by other testers.">
+      {feed.topReviews.map((r, i) => <ReviewTile r={r} i={i} />)}
+    </Rail>
+  )}
 </Base>
+
 <style>
-  .access-page { padding: 72px 0 80px; overflow: hidden; }
-  .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
-  .eyebrow { color: #d9b56a; }
-  h1 { font-size: clamp(38px, 5.4vw, 60px); margin: 12px 0 16px; color: #fff; }
-  .lede { color: #ead9c7; font-size: 19px; margin: 0 0 28px; max-width: 32em; }
-  .what { margin: 36px 0 0; padding-left: 20px; color: #e3d3c2; display: grid; gap: 12px; max-width: 36em; }
-  .what strong { color: #fff; }
-  .what a { color: #f1d38c; }
-  .phones { position: relative; height: 540px; }
-  :global(.a1) { position: absolute; left: 0; top: 30px; transform: rotate(-6deg); }
-  :global(.a2) { position: absolute; right: 0; top: 0; transform: rotate(5deg); }
-  .facts { padding-top: 48px; text-align: center; color: var(--ink-2); }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .phones { display: none; } }
+  .hero { position: relative; z-index: 3; min-height: 600px; display: grid; place-items: center; padding: 90px 0 70px; margin-top: -1px; }
+  .hero-in { position: relative; z-index: 2; width: min(660px, 90vw); text-align: center; display: flex; flex-direction: column; align-items: center; }
+  h1 { font: 500 clamp(48px, 7vw, 96px)/1 var(--display); letter-spacing: -0.02em; margin: 0 0 18px; color: #fff; }
+  .lede { font-size: 19px; color: #e4d8cc; margin: 0 0 28px; max-width: 32em; }
+  .hero-in :global(.access) { margin: 0 auto; text-align: left; }
+
+  .shot { margin: 0; width: 220px; }
+  .shot figcaption { margin-top: 14px; font: 500 15px/1.35 var(--sans); color: var(--ink-2); }
+  @media (max-width: 640px) { .shot { width: 180px; } .shot :global(.phone) { --w: 180px !important; } }
 </style>

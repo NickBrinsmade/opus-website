@@ -4,11 +4,12 @@ import Base from '../../layouts/Base.astro';
 import InlineCta from '../../components/InlineCta.astro';
 import EndCta from '../../components/EndCta.astro';
 import StickyCta from '../../components/StickyCta.astro';
-import GuideCard from '../../components/GuideCard.astro';
+import GuideTile from '../../components/GuideTile.astro';
+import Rail from '../../components/home/Rail.astro';
 import Phone from '../../components/Phone.astro';
 import WhereToSee from '../../components/WhereToSee.astro';
 import { allGuides, readingMinutes, fmtDate, isDraft, type Guide } from '../../lib/guides';
-import { AUDIENCES, CATEGORIES, url } from '../../lib/site';
+import { AUDIENCES, url } from '../../lib/site';
 
 export async function getStaticPaths() {
   const guides = await allGuides();
@@ -28,7 +29,7 @@ const pageUrl = new URL(url(`/guides/${guide.id}/`), Astro.site).href;
 const others = guides.filter((g) => g.id !== guide.id);
 const picked = d.related.map((s) => others.find((g) => g.id === s)).filter(Boolean) as Guide[];
 const rest = others.filter((g) => !picked.includes(g)).sort((a, b) => Number(b.data.category === d.category) - Number(a.data.category === d.category));
-const related = [...picked, ...rest].slice(0, 3);
+const related = [...picked, ...rest].slice(0, 8);
 
 const jsonLd: object[] = [
   {
@@ -59,12 +60,12 @@ if (d.faq.length) jsonLd.push({
   mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 });
 ---
-<Base title={d.title} description={d.description} type="article" image={d.hero?.src} jsonLd={jsonLd} noindex={isDraft(guide)}>
+<Base title={d.title} description={d.description} type="article" image={d.hero?.src} jsonLd={jsonLd} noindex={isDraft(guide)} theme="dark">
   {isDraft(guide) && <div class="draft-bar">Draft: only visible in local preview. Approve by moving it into src/content/guides.</div>}
   <article class="guide" data-audience={d.audience}>
     <header class="g-head measure">
       <nav class="crumbs" aria-label="Breadcrumb">
-        <a href={url('/')}>Home</a><span>/</span><a href={url('/guides/')}>Guides</a><span>/</span><a href={url(`/guides/#${d.category}`)}>{CATEGORIES[d.category]}</a>
+        <a href={url('/')}>Home</a><span>/</span><a href={url('/guides/')}>Guides</a>
       </nav>
       {guide.id.startsWith('where-to-see-') && <p class="series-tag">Part of <a href={url('/where-to-see/')}>Where to see the great artists</a></p>}
       <h1 class="display">{d.title}</h1>
@@ -106,10 +107,11 @@ if (d.faq.length) jsonLd.push({
   </article>
 
   {related.length > 0 && (
-    <section class="wrap more" aria-labelledby="more-title">
-      <h2 id="more-title" class="display">Keep reading</h2>
-      <div class="cards">{related.map((g) => <GuideCard guide={g} />)}</div>
-    </section>
+    <div class="more">
+      <Rail title="Keep reading">
+        {related.map((g, i) => <GuideTile guide={g} i={i} />)}
+      </Rail>
+    </div>
   )}
   <StickyCta slug={guide.id} text={cta.sticky} />
 </Base>
@@ -120,7 +122,7 @@ if (d.faq.length) jsonLd.push({
   .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--ink-3); margin-bottom: 22px; }
   .crumbs a { color: var(--ink-2); text-decoration: none; }
   .crumbs a:hover { text-decoration: underline; }
-  h1 { font-size: clamp(36px, 5.4vw, 56px); margin: 0 0 16px; }
+  h1 { font-size: clamp(36px, 5.4vw, 56px); margin: 0 0 16px; color: #fff; }
   .dek { font: 400 21px/1.45 var(--serif); color: var(--ink-2); margin: 0 0 18px; }
   .byline { font-size: 14px; color: var(--ink-3); margin: 0; }
   .hero { margin: 36px auto 0; }
@@ -138,7 +140,8 @@ if (d.faq.length) jsonLd.push({
   .prose :global(h3) { font: 650 20px/1.3 var(--sans); margin: 34px 0 8px; }
   .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 20px; }
   .prose :global(li) { margin-bottom: 8px; }
-  .prose :global(li::marker) { color: var(--oxblood); }
+  .prose :global(li::marker) { color: var(--gilt); }
+  .prose :global(h2) { color: #fff; }
   .prose :global(strong) { font-weight: 650; }
   .prose :global(blockquote) { margin: 28px 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--gilt); font-style: italic; color: var(--ink-2); }
   .prose :global(figure) { margin: 32px 0; }
@@ -149,17 +152,14 @@ if (d.faq.length) jsonLd.push({
   .prose :global(th) { font-weight: 650; background: var(--paper-2); }
   .prose :global(.answer) { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 20px 24px; margin: 0 0 28px; font-size: 18px; }
   .prose :global(.answer > :last-child) { margin-bottom: 0; }
-  .prose :global(.answer .eyebrow) { color: var(--oxblood); margin: 0 0 8px; display: block; }
-  @media (prefers-color-scheme: dark) { .prose :global(.answer .eyebrow) { color: var(--gilt); } }
+  .prose :global(.answer .eyebrow) { color: var(--gilt); margin: 0 0 8px; display: block; }
   .prose :global(.not-prose) { font-family: var(--sans); }
   .g-faq :global(h3) { margin-top: 24px; }
 
-  .more { padding-top: 80px; }
-  .more h2 { font-size: 34px; margin: 0 0 22px; }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .more { padding-top: 56px; }
 
   @media (max-width: 1100px) { .layout { grid-template-columns: minmax(0, var(--measure)); justify-content: center; } .toc { display: none; } }
-  @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } .prose { font-size: 18px; } }
+  @media (max-width: 900px) { .prose { font-size: 18px; } }
   .series-tag { margin: 0 0 6px; font: 500 14px/1.4 var(--sans); color: var(--ink-3); }
   .series-tag a { color: inherit; text-decoration: underline; }
 </style>

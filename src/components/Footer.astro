@@ -1,6 +1,6 @@
 ---
 import Wordmark from './Wordmark.astro';
-import { url, SITE, CATEGORIES } from '../lib/site';
+import { url, SITE } from '../lib/site';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer ground">
@@ -13,8 +13,10 @@ const year = new Date().getFullYear();
     <div>
       <p class="eyebrow">Guides</p>
       <ul>
-        {Object.entries(CATEGORIES).map(([k, v]) => <li><a href={url(`/guides/#${k}`)}>{v}</a></li>)}
+        <li><a href={url('/guides/#where-is')}>Where is it?</a></li>
         <li><a href={url('/where-to-see/')}>Where to see the great artists</a></li>
+        <li><a href={url('/guides/#museums')}>Museums and exhibitions</a></li>
+        <li><a href={url('/guides/#before')}>Before you go</a></li>
         <li><a href={url('/guides/')}>All guides</a></li>
       </ul>
     </div>

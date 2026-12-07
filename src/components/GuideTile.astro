@@ -1,0 +1,48 @@
+---
+// A guide in a horizontal row (guides index, "Keep reading" under each guide): its hero
+// picture, title, dek and reading time. Replaces the old card grid.
+import { url } from '../lib/site';
+import { readingMinutes, isDraft, type Guide } from '../lib/guides';
+interface Props { guide: Guide; i: number }
+const { guide, i } = Astro.props;
+const d = guide.data;
+---
+<li style={`--i:${i}`}>
+  <a class="gt" href={url(`/guides/${guide.id}/`)} data-cta="guide-tile">
+    <span class="img">
+      {d.hero
+        ? <img src={url(d.hero.src)} alt="" width="300" height="188" loading="lazy" decoding="async" />
+        : <span class="noimg">{d.title}</span>}
+      {isDraft(guide) && <span class="draft">Draft</span>}
+    </span>
+    <b>{d.title}</b>
+    <span class="dek">{d.dek}</span>
+    <small>{readingMinutes(guide.body)} min read</small>
+  </a>
+</li>
+
+<style>
+  .gt { display: flex; flex-direction: column; width: 300px; color: inherit; text-decoration: none; }
+  .img { position: relative; display: block; height: 188px; border-radius: 8px; overflow: hidden; background: var(--card); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5); }
+  .img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+  .gt:hover .img img { transform: scale(1.04); }
+  .noimg {
+    display: flex; align-items: flex-end; height: 100%; padding: 16px;
+    font: italic 500 20px/1.15 var(--display); color: #f1e3d4;
+    background: linear-gradient(160deg, var(--oxblood), var(--oxblood-deep));
+  }
+  .draft { position: absolute; left: 8px; top: 8px; padding: 4px 8px; border-radius: 999px; background: var(--dab-orange); color: #2a1300; font: 700 11px/1 var(--sans); }
+  b {
+    margin-top: 12px; font: 500 20px/1.2 var(--display); color: var(--ink);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .gt:hover b { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .dek {
+    margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--ink-2);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  small { margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
+  .gt:focus-visible { outline: none; }
+  .gt:focus-visible .img { outline: 2px solid var(--gilt); outline-offset: 3px; }
+  @media (max-width: 640px) { .gt { width: 250px; } .img { height: 156px; } }
+</style>

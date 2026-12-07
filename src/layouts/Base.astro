@@ -22,8 +22,10 @@ interface Props {
   type?: 'website' | 'article';
   jsonLd?: object[];
   noindex?: boolean;
+  /** 'dark' forces the oxblood-black palette regardless of the visitor's system setting. */
+  theme?: 'dark';
 }
-const { title, description, image, type = 'website', jsonLd = [], noindex = false } = Astro.props;
+const { title, description, image, type = 'website', jsonLd = [], noindex = false, theme } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image ?? url('/img/og.png'), Astro.site);
 const fullTitle = title === SITE.name ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
@@ -36,7 +38,7 @@ const org = {
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={[theme && `theme-${theme}`]}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />

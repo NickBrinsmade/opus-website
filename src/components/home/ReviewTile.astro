@@ -1,0 +1,55 @@
+---
+// A review in the "Top reviews" rail: the work it's about, stars, the review text
+// (plain text, excerpted), who wrote it, and its likes and replies. Links to the review's
+// share page, where people can read it (and the replies) in the app.
+import type { ReviewCard } from '../../lib/homeFeed';
+import { reviewsLabel } from '../../lib/homeFeed';
+interface Props { r: ReviewCard; i: number }
+const { r, i } = Astro.props;
+const href = `https://go.opus-mobile.com/review/${r.id}`;
+const text = r.text.length > 300 ? `${r.text.slice(0, 300).replace(/\s+\S*$/, '')}…` : r.text;
+---
+<li style={`--i:${i}`}>
+  <a class="rt" href={href} data-cta="home-review">
+    <span class="work">
+      <span class="thumb">{r.work.thumb && <img src={r.work.thumb} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />}</span>
+      <span class="wtxt"><b>{r.work.title}</b><small>{r.work.artist}</small></span>
+    </span>
+    {r.rating != null && (
+      <span class="stars" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(r.rating)}<span>{'★'.repeat(5 - r.rating)}</span></span>
+    )}
+    <span class="text">{text}</span>
+    <span class="meta">
+      <b>@{r.username}</b>
+      {r.likes > 0 && <span>♥ {r.likes}</span>}
+      {r.replies > 0 && <span>{r.replies} {r.replies === 1 ? 'reply' : 'replies'}</span>}
+    </span>
+    <span class="cta">{r.work.reviews > 1 ? `See all ${reviewsLabel(r.work.reviews)} of this work →` : 'Read it in the app →'}</span>
+  </a>
+</li>
+
+<style>
+  .rt {
+    display: flex; flex-direction: column; width: 320px; min-height: 280px; box-sizing: border-box; padding: 18px;
+    border-radius: 16px; background: var(--card); border: 1px solid var(--rule); color: inherit; text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .rt:hover { border-color: color-mix(in srgb, var(--gilt) 55%, var(--rule)); transform: translateY(-3px); }
+  .work { display: flex; align-items: center; gap: 12px; }
+  .thumb { flex: none; width: 52px; height: 52px; border-radius: 8px; overflow: hidden; background: #2c1f24; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .wtxt { min-width: 0; display: flex; flex-direction: column; }
+  .wtxt b { font-size: 14.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wtxt small { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stars { margin-top: 12px; color: #ffd54a; letter-spacing: 2px; font-size: 14px; }
+  .stars span { color: #4a3a40; }
+  .text {
+    margin-top: 10px; flex: 1; font: 400 16.5px/1.5 var(--serif); color: var(--ink);
+    display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .meta { display: flex; gap: 12px; align-items: center; margin-top: 14px; font-size: 13px; color: var(--ink-3); }
+  .meta b { color: var(--ink-2); font-weight: 600; }
+  .cta { margin-top: 10px; font: 600 13px var(--sans); color: var(--gilt); }
+  .rt:hover .cta { text-decoration: underline; }
+  @media (max-width: 640px) { .rt { width: 280px; } }
+</style>
