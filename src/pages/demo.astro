@@ -1,32 +1,29 @@
 ---
+// The 40-second demo, in the site's dark style: painting wall behind the headline, the
+// video front and centre, the access form under it. No eyebrow / stats line.
 import Base from '../layouts/Base.astro';
 import AccessForm from '../components/AccessForm.astro';
-import { STATS } from '../lib/site';
+import Mosaic from '../components/Mosaic.astro';
 ---
-<Base title="See Opus in 40 seconds" description="A short demo of Opus: point your camera at a work of art, learn about it, review it, and find more to see near you.">
-  <section class="demo ground">
-    <div class="wrap grid">
-      <div class="copy">
-        <p class="eyebrow">Demo</p>
-        <h1 class="display">See Opus in 40 seconds.</h1>
-        <p class="lede">Point your camera at a painting and Opus tells you what it is. Then read what other visitors thought, add your own review, browse by movement or subject, and find exhibitions and museums near you.</p>
-        <p class="facts">{STATS.works}+ works by {STATS.artists}+ artists across {STATS.museums}+ museums and collections. Free, and in beta on iPhone and Android.</p>
-        <AccessForm placement="demo" tone="dark" />
-      </div>
-      <div class="player">
-        <video src="/video/opus-demo.mp4" poster="/video/opus-demo-poster.jpg" controls playsinline preload="metadata" width="360" height="640"></video>
-      </div>
+<Base title="Opus Demo" description="A short demo of Opus: point your camera at a work of art, learn about it, review it, and find more to see near you." theme="dark">
+  <section class="hero">
+    <Mosaic rows={6} />
+    <div class="hero-in">
+      <h1>Opus Demo Video</h1>
+      <p class="lede">Point your camera at a painting and Opus tells you what it is. Then, converse with other art enthusiasts!</p>
+      <video src="/video/opus-demo.mp4" poster="/video/opus-demo-poster.jpg" controls playsinline preload="metadata" width="360" height="640"></video>
+      <p class="free">Opus is free. Join the TestFlight link or enter your Google Play email address and we’ll give you access.</p>
+      <AccessForm placement="demo" tone="dark" />
     </div>
   </section>
 </Base>
+
 <style>
-  .demo { padding: 72px 0 80px; overflow: hidden; }
-  .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
-  .eyebrow { color: #d9b56a; }
-  h1 { font-size: clamp(38px, 5.4vw, 60px); margin: 12px 0 16px; color: #fff; }
-  .lede { color: #ead9c7; font-size: 19px; margin: 0 0 16px; max-width: 32em; }
-  .facts { color: #e3d3c2; margin: 0 0 28px; max-width: 32em; }
-  .player { display: flex; justify-content: center; }
-  video { width: 100%; max-width: 360px; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
-  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .player { order: -1; } }
+  .hero { position: relative; z-index: 3; display: grid; place-items: center; padding: 80px 0 40px; margin-top: -1px; }
+  .hero-in { position: relative; z-index: 2; width: min(660px, 90vw); text-align: center; display: flex; flex-direction: column; align-items: center; }
+  h1 { font: 500 clamp(44px, 6.4vw, 84px)/1 var(--display); letter-spacing: -0.02em; margin: 0 0 18px; color: #fff; }
+  .lede { font-size: 19px; color: #e4d8cc; margin: 0 0 34px; max-width: 32em; }
+  video { width: 100%; max-width: 340px; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; background: #000; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+  .free { margin: 40px 0 20px; font-size: 17px; color: var(--ink-2); max-width: 32em; }
+  .hero-in :global(.access) { margin: 0 auto; text-align: left; }
 </style>

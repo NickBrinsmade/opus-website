@@ -3,15 +3,15 @@ import Wordmark from './Wordmark.astro';
 import { url, SITE } from '../lib/site';
 const year = new Date().getFullYear();
 ---
-<footer class="site-footer ground">
+<footer class="site-footer">
   <div class="wrap cols">
     <div class="brand">
       <Wordmark size={34} />
-      <p>{SITE.tagline}</p>
+      <p>Converse with other art enthusiasts, just like you.</p>
       <a class="btn btn-gilt" href={url('/access/?src=footer')} data-cta="footer">Get the beta</a>
     </div>
     <div>
-      <p class="eyebrow">Guides</p>
+      <p class="label">Guides</p>
       <ul>
         <li><a href={url('/guides/#where-is')}>Where is it?</a></li>
         <li><a href={url('/where-to-see/')}>Where to see the great artists</a></li>
@@ -21,7 +21,7 @@ const year = new Date().getFullYear();
       </ul>
     </div>
     <div>
-      <p class="eyebrow">Opus</p>
+      <p class="label">Opus</p>
       <ul>
         <li><a href={url('/#how')}>How it works</a></li>
         <li><a href={url('/access/')}>Get the beta</a></li>
@@ -34,13 +34,14 @@ const year = new Date().getFullYear();
   <div class="wrap legal">© {year} Opus. Artwork images are public domain or shown with credit.</div>
 </footer>
 <style>
-  .site-footer { padding: 64px 0 28px; margin-top: 96px; }
+  .site-footer { padding: 56px 0 28px; margin-top: 96px; border-top: 1px solid var(--rule); background: var(--paper); }
   .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
-  .brand p { color: #e3d3c2; max-width: 30ch; margin: 16px 0 22px; }
-  .eyebrow { color: #c9ab78; margin: 6px 0 14px; }
+  .brand p { font: 500 22px/1.25 var(--display); color: var(--ink); max-width: 18em; margin: 16px 0 22px; }
+  .label { font: 600 15px/1 var(--sans); color: var(--ink); margin: 8px 0 16px; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  li a { color: #f1e6d8 !important; text-decoration: none; }
+  li a { color: var(--ink-2); text-decoration: none; font-size: 15px; }
+  li a:hover { color: var(--ink); }
   li a:hover { text-decoration: underline; }
-  .legal { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.12); color: #bfa996; font-size: 13px; }
+  .legal { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--ink-3); font-size: 13px; }
   @media (max-width: 760px) { .cols { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
 </style>
