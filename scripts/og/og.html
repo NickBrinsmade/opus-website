@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- The link-preview image (public/img/og.png, 1200×630), drawn like the homepage hero:
+     the dimmed wall of famous paintings, the headline, the search box. Rendered by
+     scripts/render-og.mjs, which fills in the mosaic and font paths. -->
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: 'Bodoni Moda'; font-weight: 500; src: url('{{BODONI}}') format('woff2'); }
+  @font-face { font-family: 'Baloo 2'; font-weight: 800; src: url('{{BALOO}}') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 100 900; src: url('{{INTER}}') format('woff2'); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #120b0d; }
+  .stage { position: relative; width: 1200px; height: 630px; overflow: hidden; }
+  .mosaic {
+    position: absolute; inset: -90px -120px; display: flex; flex-wrap: wrap; gap: 12px; align-content: center; justify-content: center;
+    transform: rotate(-4deg) scale(1.08); opacity: 0.78; filter: saturate(0.95);
+  }
+  .mosaic img { height: 150px; width: auto; border-radius: 6px; }
+  .stage::after { content: ''; position: absolute; inset: 0; background: radial-gradient(58% 60% at 50% 52%, rgba(18, 11, 13, 0.78), rgba(18, 11, 13, 0.5) 100%); }
+  .in { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .brand img { width: 62px; height: 62px; border-radius: 22%; }
+  .brand span { font: 800 50px/1 'Baloo 2'; color: #e2be62; letter-spacing: 0.01em; }
+  h1 { margin: 0 0 34px; font: 500 98px/1 'Bodoni Moda'; letter-spacing: -0.02em; color: #fff; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.7); }
+  .search {
+    display: flex; align-items: center; gap: 16px; width: 700px; height: 74px; padding: 0 26px;
+    background: #fff; border-radius: 18px; box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.8);
+    font: 400 24px 'Inter'; color: #8a8580; text-align: left;
+  }
+  .search svg { width: 28px; height: 28px; flex: none; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="mosaic">{{MOSAIC}}</div>
+    <div class="in">
+      <div class="brand"><img src="{{ICON}}" alt="" /><span>opus</span></div>
+      <h1>What’s worth seeing?</h1>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#8a8580" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>A painting, an artist, a museum, a city…</div>
+    </div>
+  </div>
+</body>
+</html>

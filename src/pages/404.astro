@@ -1,17 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
+import Mosaic from '../components/Mosaic.astro';
 import { url } from '../lib/site';
 ---
 <Base title="Page not found" description="This page doesn’t exist." noindex>
-  <section class="measure nf">
-    <p class="eyebrow">404</p>
-    <h1 class="display">This frame is empty.</h1>
-    <p>The page you were looking for has moved or never existed.</p>
-    <p><a class="btn btn-gilt" href={url('/')}>Go home</a> <a class="btn btn-ghost" href={url('/guides/')}>Browse guides</a></p>
+  <section class="nf">
+    <Mosaic rows={5} />
+    <div class="in">
+      <h1>This frame is empty.</h1>
+      <p>The page you were looking for has moved or never existed.</p>
+      <p class="go"><a class="btn btn-gilt" href={url('/')}>Go home</a> <a class="btn btn-ghost" href={url('/guides/')}>Browse guides</a></p>
+    </div>
   </section>
 </Base>
 <style>
-  .nf { padding: 120px 20px 40px; text-align: center; }
-  h1 { font-size: 56px; margin: 10px 0 12px; }
-  p { color: var(--ink-2); }
+  .nf { position: relative; min-height: 560px; height: 76vh; display: grid; place-items: center; margin-top: -1px; }
+  .in { position: relative; z-index: 2; width: min(640px, 90vw); text-align: center; }
+  h1 { font: 500 clamp(44px, 6.6vw, 84px)/1 var(--display); letter-spacing: -0.02em; margin: 0 0 16px; color: #fff; }
+  p { color: #e4d8cc; font-size: 18px; margin: 0; }
+  .go { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-ghost { color: #fff; }
 </style>
