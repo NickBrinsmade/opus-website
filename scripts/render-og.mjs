@@ -1,4 +1,4 @@
-// Renders the link-preview image (public/img/og.png, 1200×630) from scripts/og/og.html
+// Renders the link-preview image (public/img/og.jpg, 1200×630) from scripts/og/og.html
 // with headless Chrome, so it uses the site's real fonts and painting images.
 // Run from opus-website/: node scripts/render-og.mjs
 // Puppeteer isn't a dependency of this repo; it's borrowed from the sibling opus/ project
@@ -7,6 +7,7 @@ import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import sharp from 'sharp';
 
 const root = resolve(import.meta.dirname, '..');
 const from = process.env.PUPPETEER_FROM ?? resolve(root, '../opus/node_modules/');
@@ -38,6 +39,8 @@ const page = await browser.newPage();
 await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
 await page.goto(pathToFileURL(tmp).href, { waitUntil: 'networkidle0' });
 await page.evaluate(() => document.fonts.ready);
-await page.screenshot({ path: resolve(root, 'public/img/og.png'), type: 'png' });
+const png = await page.screenshot({ type: 'png' });
 await browser.close();
-console.log('wrote public/img/og.png');
+// JPEG, well under WhatsApp's ~300 KB limit for preview images (the PNG was ~900 KB).
+await sharp(png).jpeg({ quality: 82, mozjpeg: true }).toFile(resolve(root, 'public/img/og.jpg'));
+console.log('wrote public/img/og.jpg');

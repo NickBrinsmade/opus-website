@@ -28,9 +28,9 @@ interface Props {
 }
 const { title, description, image, type = 'website', jsonLd = [], noindex = false, theme = 'dark' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-// ?v= busts the link-preview caches of Messages, Slack etc. Bump it when og.png changes
+// ?v= busts the link-preview caches of Messages, Slack etc. Bump it when og.jpg changes
 // (re-render with scripts/render-og.mjs).
-const ogImage = new URL(image ?? url('/img/og.png?v=2'), Astro.site);
+const ogImage = new URL(image ?? url('/img/og.jpg?v=3'), Astro.site);
 // Titles that already start with the name ("Opus Demo") are used as they are.
 const fullTitle = title === SITE.name ? `${SITE.name}: ${SITE.tagline}` : title.startsWith(`${SITE.name} `) ? title : `${title} | ${SITE.name}`;
 const org = {
