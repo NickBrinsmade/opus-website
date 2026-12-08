@@ -8,7 +8,7 @@ import { url } from '../lib/site';
     <nav aria-label="Main">
       <a href={url('/#how')}>How it works</a>
       <a href={url('/guides/')}>Guides</a>
-      <a class="btn btn-gilt sm" href={url('/access/?src=header')} data-cta="header">Get the beta</a>
+      <a class="btn btn-gilt sm" href={url('/access/?src=header')} data-cta="header">Download</a>
     </nav>
   </div>
 </header>
@@ -24,7 +24,7 @@ import { url } from '../lib/site';
   nav { display: flex; align-items: center; gap: 22px; }
   nav a:not(.btn) { color: var(--ink-2); text-decoration: none; font: 500 15px/1 var(--sans); }
   nav a:not(.btn):hover { color: var(--ink); }
-  .sm { min-height: 38px; padding: 0 16px; font-size: 14px; }
+  .sm { min-height: 36px; padding: 0 16px; font-size: 14px; }
   @media (max-width: 640px) {
     nav a:not(.btn) { display: none; }
     nav a[href$='/guides/'] { display: inline; }

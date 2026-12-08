@@ -18,11 +18,11 @@ import { SITE, STATS } from '../lib/site';
 // App-style sections (Masterpieces, Top reviews, Popular, Featured), fetched at build time.
 const feed = await loadHomeFeed([]);
 const faq = [
-  { q: 'Is Opus free?', a: 'Yes. Opus is free while we test it, and recognizing artworks will stay free.' },
-  { q: 'When can I use it?', a: 'Now, on iPhone: anyone can join the beta through TestFlight. On Android we are inviting testers in small groups through Google Play testing; request access with your email and we will send an invite when a spot opens.' },
-  { q: 'What can it recognize?', a: `Paintings, drawings, prints, sculpture and museum objects. About ${STATS.recognizable} works can be matched from a photo today, out of ${STATS.works} works in the catalogue, and the number grows every week.` },
+  { q: 'Is Opus free?', a: 'Yes! Art should be accessible. That’s one of our main goals with this app.' },
+  { q: 'When can I use it?', a: 'Now, on iPhone: anyone can join the beta through TestFlight. On Android we are inviting testers in small groups through Google Play testing; request access with your email and we will send an invite.' },
+  { q: 'What can it recognize?', a: 'About 2 million works can currently be identified by image in our app. We have more than 14 million works in the app, but most are not something you’d want to photograph, most likely.' },
   { q: 'What happens if it doesn’t recognize something?', a: 'You see the closest possibilities with a match score, and you can add the work yourself. We review every submission before it goes into the catalogue.' },
-  { q: 'Do I need to be in a museum?', a: 'No. It works on a painting in a gallery, a print in a book, or a picture on a screen.' },
+  { q: 'Do I need to be in a museum?', a: 'No. Only parts of our badge reward system require physically traveling to a museum. It works on a painting in a gallery, a print in a book, or a picture on a screen.' },
   { q: 'Which museums does it cover?', a: `Works from about ${STATS.museums} museums and collections worldwide, from the Louvre and the Met to small regional museums, plus ${STATS.exhibits} exhibitions.` },
 ];
 const faqLd = {
