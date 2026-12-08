@@ -46,27 +46,27 @@ export const CATEGORIES: Record<string, string> = {
 export const AUDIENCES: Record<string, { heading: string; body: string; sticky: string }> = {
   travelers: {
     heading: 'Take Opus on your next trip.',
-    body: 'Know what you’re looking at from a photo, then find the masterpieces, hidden gems and exhibitions near you. We’re letting testers in now.',
+    body: 'Identify works you like and discuss them with your fellow visitors.',
     sticky: 'Take Opus on your trip',
   },
   regulars: {
-    heading: 'Rate and review the art you see.',
-    body: 'Log the works and exhibitions you see, rate and review them, and follow friends to see what they loved. We’re letting testers in now.',
+    heading: 'Explore your local museums like never before.',
+    body: 'Log your thoughts on works and exhibitions, then discuss with your friends.',
     sticky: 'Rate and review the art you see',
   },
   students: {
     heading: 'Identify any artwork from a photo.',
-    body: 'Opus recognizes paintings and sculpture from a photo and gives you the artist, the date and the museum that holds it. Free during testing.',
+    body: 'Opus recognizes paintings and sculpture from a photo and tells you who made them and where they hang. Free during testing.',
     sticky: 'Identify art from a photo',
   },
   families: {
     heading: 'Turn the next museum visit into a game.',
-    body: 'Photograph a work and Opus tells you what it is. Every find counts toward badges, so there’s always one more painting to look for. We’re letting testers in now.',
+    body: 'Photograph a work and Opus tells you what it is. Every find counts toward badges, so there’s always one more painting to look for.',
     sticky: 'Make museum visits a game',
   },
   researchers: {
     heading: `${STATS.works} works, in your pocket.`,
-    body: `Opus brings together works from ${STATS.museums} museums and collections, searchable by artist, museum or photo. We’re letting testers in now.`,
+    body: `Opus brings together works from ${STATS.museums} museums and collections, searchable by artist or museum.`,
     sticky: `Search ${STATS.works} artworks`,
   },
   finders: {
