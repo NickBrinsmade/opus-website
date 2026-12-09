@@ -5,7 +5,7 @@
 // motion: landscape screens wide enough for a 16:9 film get the landscape cut, portrait phones get the
 // tall cut (its last frame is the mobile homepage; shown top-aligned at full width, with everything the
 // story needs in the top part even the shortest phone browser shows), tablets/odd sizes get nothing.
-// Scroll, a key or Skip ends it early; ?intro replays it. Source: trailer/hero/hero.html
+// A tap, scroll, key or Skip ends it early (a tap on the search box focuses it); ?intro replays it. Source: trailer/hero/hero.html
 // (?fig=4 / ?fig=4&portrait); web encodes must be tv-range yuv420p H.264 (iOS refuses yuvj420p).
 ---
 <div id="intro" class="intro" hidden aria-hidden="true">
@@ -44,6 +44,17 @@
     v.addEventListener('ended', end);
     v.addEventListener('error', end);
     el.querySelector('.skip').addEventListener('click', end);
+    // A tap anywhere closes the intro. A tap where the page's search box sits (it is laid out under
+    // the overlay, and the film ends on it) also focuses it; focusing inside the tap is what lets iOS
+    // open the keyboard.
+    el.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.skip')) return;
+      end();
+      var input = document.querySelector('[data-hero-search] input');
+      if (!input) return;
+      var r = (input.closest('.box') || input).getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top - 8 && e.clientY <= r.bottom + 8) input.focus();
+    });
     ['wheel', 'touchmove', 'keydown'].forEach(function (t) { addEventListener(t, end, { passive: true }); });
     // Safari refuses even a muted inline video when Low Power Mode or "Auto-Play Video Previews"
     // is off. It still plays an MP4 inside an <img> (like a GIF, looping, no events), so fall back
