@@ -7,6 +7,7 @@
 import Base from '../layouts/Base.astro';
 import EndCta from '../components/EndCta.astro';
 import Mosaic from '../components/Mosaic.astro';
+import HeroIntro from '../components/HeroIntro.astro';
 import HeroSearch from '../components/HeroSearch.astro';
 import Rail from '../components/home/Rail.astro';
 import WorkTile from '../components/home/WorkTile.astro';
@@ -41,6 +42,7 @@ const appLd = {
 };
 ---
 <Base title={SITE.name} description={SITE.description} jsonLd={[appLd, faqLd]} theme="dark">
+  <HeroIntro />
   <section class="hero">
     <Mosaic />
     <div class="hero-in">
