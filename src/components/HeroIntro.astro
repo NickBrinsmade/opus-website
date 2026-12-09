@@ -59,28 +59,38 @@
     // Safari refuses even a muted inline video when Low Power Mode or "Auto-Play Video Previews"
     // is off. It still plays an MP4 inside an <img> (like a GIF, looping, no events), so fall back
     // to that and end on a timer a little before the loop would restart.
+    // The <img> must get the WHOLE file first: it starts playing as soon as the first frames
+    // arrive, and if the download falls behind it paints nothing (the intro goes dark mid-film).
+    // So fetch it all, then play it from a blob: URL, which is also new every time (Safari reuses
+    // an <img> MP4 that has already played and that copy paints nothing). Too slow: skip the intro.
     var LEN = { '': 10.13, '-portrait': 11.33 }[cut];
     function asImage(err) {
-      if (!/Safari/.test(navigator.userAgent) || /Chrome|CriOS|Android/.test(navigator.userAgent) || !err || err.name !== 'NotAllowedError') return end(err);
-      var img = new Image();
-      img.alt = ''; img.className = 'film';
-      img.onload = function () {
-        started = true;
-        setTimeout(end, (LEN - 0.9) * 1000);
-      };
-      img.onerror = end;
-      // a fresh URL every time: Safari reuses a cached <img> MP4 that has already played, and
-      // that copy paints nothing (the intro then shows only its dark backdrop)
-      img.src = v.src + '?play=' + Date.now();
+      if (!/Safari/.test(navigator.userAgent) || /Chrome|CriOS|Android/.test(navigator.userAgent) || !err || err.name !== 'NotAllowedError' || !window.fetch) return end();
+      var src = v.src;
       v.removeEventListener('error', end);
-      v.replaceWith(img);
-      v.removeAttribute('src');
+      v.removeAttribute('src'); v.load();
+      fetch(src).then(function (r) { if (!r.ok) throw r.status; return r.blob(); }).then(function (blob) {
+        if (done) return;
+        var url = URL.createObjectURL(new Blob([blob], { type: 'video/mp4' }));
+        var img = new Image();
+        img.alt = ''; img.className = 'film';
+        img.onerror = function () { URL.revokeObjectURL(url); end(); };
+        img.src = url;
+        v.replaceWith(img);
+        // time it from when it goes on screen: Safari fires load on an <img> MP4 only once it has
+        // played through, and by then it has looped and is playing a second time
+        started = true;
+        setTimeout(function () { end(); URL.revokeObjectURL(url); }, (LEN - 1) * 1000);
+      }).catch(function () { end(); });
     }
     var started = false;
     var p = v.play();
     if (p && p.catch) p.catch(asImage);
-    // a slow connection (or iOS Low Power Mode, which blocks autoplay) should not hold the page hostage
-    v.addEventListener('playing', function () { started = true; });
+    // a slow connection should not hold the page hostage: not started in 6s, or stalled mid-film
+    // for 2.5s, and the intro steps aside
+    var stall = 0;
+    v.addEventListener('playing', function () { started = true; clearTimeout(stall); });
+    v.addEventListener('waiting', function () { if (started) { clearTimeout(stall); stall = setTimeout(end, 2500); } });
     setTimeout(function () { if (!started) end(); }, 6000);
   })();
 </script>
