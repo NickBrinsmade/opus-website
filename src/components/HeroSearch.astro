@@ -8,9 +8,10 @@ import { SUPABASE_URL, SUPABASE_KEY } from '../lib/site';
 ---
 <div class="hs" data-hero-search data-url={SUPABASE_URL} data-key={SUPABASE_KEY}>
   <label class="box">
-    <span class="icon" aria-hidden="true">⌕</span>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
     <span class="sr-only">Search artworks, artists and museums</span>
-    <input type="search" placeholder="A painting, an artist, a museum, a city…" autocomplete="off" spellcheck="false"
+    <input type="search" placeholder="A painting, an artist, a museum, a city…" data-short="A painting, artist, museum, city…"
+           autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
            role="combobox" aria-expanded="false" aria-controls="hs-results" aria-autocomplete="list" />
   </label>
   <div class="panel" id="hs-results" role="listbox" hidden></div>
@@ -31,6 +32,30 @@ import { SUPABASE_URL, SUPABASE_KEY } from '../lib/site';
     let seq = 0;
     let timer = 0;
     let active = -1;
+
+    // Phones: the full placeholder is cut off mid-phrase, so use the short one; when the field
+    // is focused, lift it to just under the sticky header and end the results list above the
+    // keyboard (visualViewport), so every result can be reached. Desktop is untouched.
+    const phone = matchMedia('(max-width: 600px)');
+    const long = input.placeholder;
+    const setPlaceholder = () => { input.placeholder = phone.matches ? input.dataset.short! : long; };
+    setPlaceholder();
+    phone.addEventListener('change', setPlaceholder);
+    const vv = window.visualViewport;
+    const fit = () => {
+      if (!phone.matches) { panel.style.maxHeight = ''; return; }
+      const top = panel.getBoundingClientRect().top - (vv?.offsetTop ?? 0);
+      panel.style.maxHeight = `${Math.max(160, (vv?.height ?? innerHeight) - top - 12)}px`;
+    };
+    vv?.addEventListener('resize', fit);
+    vv?.addEventListener('scroll', fit);
+    input.addEventListener('focus', () => {
+      if (!phone.matches) return;
+      const header = document.querySelector('header')?.getBoundingClientRect().height ?? 64;
+      const y = root.getBoundingClientRect().top + scrollY - header - 12;
+      // after the keyboard has started to open, or iOS undoes the scroll
+      setTimeout(() => { scrollTo({ top: y, behavior: 'smooth' }); setTimeout(fit, 350); }, 60);
+    });
 
     const rpc = async (fn: string, body: object, select = '') => {
       const r = await fetch(`${base}/rpc/${fn}${select ? `?select=${select}` : ''}`, { method: 'POST', headers, body: JSON.stringify(body) });
@@ -134,7 +159,7 @@ import { SUPABASE_URL, SUPABASE_KEY } from '../lib/site';
       all.forEach((a, j) => a.setAttribute('aria-selected', String(j === active)));
       if (active >= 0) all[active].scrollIntoView({ block: 'nearest' });
     };
-    const open = (on: boolean) => { panel.hidden = !on; input.setAttribute('aria-expanded', String(on)); };
+    const open = (on: boolean) => { panel.hidden = !on; input.setAttribute('aria-expanded', String(on)); if (on) fit(); };
 
     function render(q: string, r: { artists: Hit[]; museums: Hit[]; works: Hit[] }) {
       const group = (label: string, hits: Hit[]) => hits.length ? `
@@ -202,9 +227,10 @@ import { SUPABASE_URL, SUPABASE_KEY } from '../lib/site';
 <style>
   .hs { position: relative; width: 100%; text-align: left; }
   .box { display: flex; align-items: center; gap: 12px; background: #fff; color: #222; border-radius: 14px; padding: 0 18px; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7); }
-  .icon { font-size: 22px; color: #888; }
-  input { flex: 1; min-width: 0; height: 58px; border: 0; font: 400 18px var(--sans); outline: none; background: none; color: #1a1514; }
-  input::placeholder { color: #8a8580; }
+  .icon { flex: none; width: 20px; height: 20px; fill: none; stroke: #8a8580; stroke-width: 2.4; stroke-linecap: round; }
+  input { flex: 1; min-width: 0; height: 58px; border: 0; border-radius: 0; font: 400 18px var(--sans); outline: none; background: none; color: #1a1514; -webkit-appearance: none; appearance: none; }
+  input::placeholder { color: #8a8580; opacity: 1; }
+  input::-webkit-search-decoration { -webkit-appearance: none; }
   input::-webkit-search-cancel-button { filter: grayscale(1); }
   .box:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--gilt) 60%, transparent), 0 18px 40px -18px rgba(0, 0, 0, 0.7); }
 
@@ -222,4 +248,14 @@ import { SUPABASE_URL, SUPABASE_KEY } from '../lib/site';
   .panel :global(.txt b) { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .panel :global(.txt small) { font-size: 13px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .panel :global(.more), .panel :global(.empty) { margin: 8px 10px 6px; font-size: 13px; color: var(--ink-3); }
+
+  /* Phones: a slimmer field; 16px text is the smallest iOS won't zoom into on focus */
+  @media (max-width: 600px) {
+    .box { gap: 10px; padding: 0 14px; border-radius: 12px; }
+    .icon { width: 18px; height: 18px; }
+    input { height: 50px; font-size: 16px; }
+    .panel { top: calc(100% + 6px); padding: 6px; border-radius: 12px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    .panel :global(.hit) { padding: 9px 8px; }
+    .panel :global(.thumb) { width: 40px; height: 40px; }
+  }
 </style>

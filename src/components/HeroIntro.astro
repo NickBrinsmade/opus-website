@@ -1,26 +1,36 @@
 ---
 // Homepage intro (2026-12-09): a visitor photographs Starry Night, the camera pushes into her phone, the
 // shutter fires and the photo flies into the mosaic. The video's last frame is this page's hero, so the
-// overlay fades straight into the live page. Plays once per browser session, only on landscape screens
-// wide enough for a 16:9 film (no portrait cut yet), and never with reduced motion. Scroll, a key or
-// Skip ends it early. Source: trailer/hero/hero.html (?fig=4), rendered to opus-hero-v5-fig4.mp4.
+// overlay fades straight into the live page. Plays once per browser session and never with reduced
+// motion: landscape screens wide enough for a 16:9 film get the landscape cut, portrait phones get the
+// tall cut (its last frame is the mobile homepage; shown top-aligned at full width, with everything the
+// story needs in the top part even the shortest phone browser shows), tablets/odd sizes get nothing.
+// Scroll, a key or Skip ends it early; ?intro replays it. Source: trailer/hero/hero.html
+// (?fig=4 / ?fig=4&portrait); web encodes must be tv-range yuv420p H.264 (iOS refuses yuvj420p).
 ---
 <div id="intro" class="intro" hidden aria-hidden="true">
-  <video muted playsinline preload="auto" poster="/video/opus-hero-poster.jpg" src="/video/opus-hero.mp4"></video>
+  <video muted playsinline preload="auto"></video>
   <button type="button" class="skip">Skip</button>
 </div>
 <script is:inline>
   (function () {
     var el = document.getElementById('intro');
     var KEY = 'opusIntroSeen';
-    var ok = false;
+    var cut = null;
     try {
-      ok = !sessionStorage.getItem(KEY)
-        && matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)').matches
-        && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    } catch (e) { ok = false; }
-    if (!ok) { el.remove(); return; }
+      if ((/[?&]intro\b/.test(location.search) || !sessionStorage.getItem(KEY)) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)').matches) cut = '';
+        else if (matchMedia('(max-width: 600px) and (max-aspect-ratio: 4/5)').matches) cut = '-portrait';
+      }
+    } catch (e) { cut = null; }
+    if (cut === null) { el.remove(); return; }
     var v = el.querySelector('video'), done = false;
+    if (cut) el.classList.add('portrait');
+    // iOS autoplays only a video that is muted and inline as properties, set before it loads
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    v.poster = '/video/opus-hero' + cut + '-poster.jpg';
+    v.src = '/video/opus-hero' + cut + '.mp4';
     el.hidden = false;
     document.documentElement.classList.add('intro-on');
     function end() {
@@ -35,17 +45,39 @@
     v.addEventListener('error', end);
     el.querySelector('.skip').addEventListener('click', end);
     ['wheel', 'touchmove', 'keydown'].forEach(function (t) { addEventListener(t, end, { passive: true }); });
+    // Safari refuses even a muted inline video when Low Power Mode or "Auto-Play Video Previews"
+    // is off. It still plays an MP4 inside an <img> (like a GIF, looping, no events), so fall back
+    // to that and end on a timer a little before the loop would restart.
+    var LEN = { '': 10.13, '-portrait': 11.33 }[cut];
+    function asImage(err) {
+      if (!/Safari/.test(navigator.userAgent) || /Chrome|CriOS|Android/.test(navigator.userAgent) || !err || err.name !== 'NotAllowedError') return end(err);
+      var img = new Image();
+      img.alt = ''; img.className = 'film';
+      img.onload = function () {
+        started = true;
+        setTimeout(end, (LEN - 0.9) * 1000);
+      };
+      img.onerror = end;
+      // a fresh URL every time: Safari reuses a cached <img> MP4 that has already played, and
+      // that copy paints nothing (the intro then shows only its dark backdrop)
+      img.src = v.src + '?play=' + Date.now();
+      v.removeEventListener('error', end);
+      v.replaceWith(img);
+      v.removeAttribute('src');
+    }
+    var started = false;
     var p = v.play();
-    if (p && p.catch) p.catch(end);
-    // a slow connection should not hold the page hostage
-    setTimeout(function () { if (v.currentTime < 0.5) end(); }, 6000);
+    if (p && p.catch) p.catch(asImage);
+    // a slow connection (or iOS Low Power Mode, which blocks autoplay) should not hold the page hostage
+    v.addEventListener('playing', function () { started = true; });
+    setTimeout(function () { if (!started) end(); }, 6000);
   })();
 </script>
 
 <style is:global>
   html.intro-on { overflow: hidden; }
   .intro { position: fixed; inset: 0; z-index: 100; background: #120b0c; transition: opacity 0.8s ease; }
-  .intro video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .intro video, .intro .film { width: 100%; height: 100%; object-fit: cover; display: block; }
   .intro.out { opacity: 0; pointer-events: none; }
   .intro .skip {
     position: absolute; right: 24px; bottom: 24px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
@@ -53,4 +85,7 @@
     border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(6px);
   }
   .intro .skip:hover { background: rgba(0, 0, 0, 0.65); }
+  /* the portrait film is the mobile page at full width: pin its top so it lines up with the page under it */
+  .intro.portrait video, .intro.portrait .film { object-position: top center; }
+  .intro.portrait .skip { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
 </style>
