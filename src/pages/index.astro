@@ -31,17 +31,26 @@ const faqLd = {
   '@type': 'FAQPage',
   mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
+// Tells search engines the site's name, so results show "Opus" instead of the bare domain.
+const siteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  alternateName: [SITE.fullName, 'Opus: Let’s Talk Art', 'opus-mobile.com'],
+  url: new URL('/', Astro.site).href,
+};
 const appLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'Opus',
+  name: SITE.fullName,
+  alternateName: SITE.name,
   applicationCategory: 'LifestyleApplication',
   operatingSystem: 'iOS, Android',
   description: SITE.description,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 };
 ---
-<Base title={SITE.name} description={SITE.description} jsonLd={[appLd, faqLd]} theme="dark">
+<Base title={SITE.name} description={SITE.description} jsonLd={[siteLd, appLd, faqLd]} theme="dark">
   <HeroIntro />
   <section class="hero">
     <Mosaic />

@@ -32,7 +32,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 // (re-render with scripts/render-og.mjs).
 const ogImage = new URL(image ?? url('/img/og.jpg?v=3'), Astro.site);
 // Titles that already start with the name ("Opus Demo") are used as they are.
-const fullTitle = title === SITE.name ? `${SITE.name}: ${SITE.tagline}` : title.startsWith(`${SITE.name} `) ? title : `${title} | ${SITE.name}`;
+const fullTitle = title === SITE.name ? `${SITE.fullName} | ${SITE.tagline}` : title.startsWith(`${SITE.name} `) ? title : `${title} | ${SITE.name}`;
 const org = {
   '@context': 'https://schema.org',
   '@type': 'Organization',

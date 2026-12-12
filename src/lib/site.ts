@@ -10,9 +10,11 @@ export const STATS = {
 
 export const SITE = {
   name: 'Opus',
+  /** The app's full name, as on TestFlight and the stores. Leads the homepage title and description. */
+  fullName: 'Opus – Let’s Talk Art',
   tagline: 'What’s worth seeing?',
   description:
-    'Opus recognizes paintings, sculpture and objects from a photo, then shows you the story behind them, where to see more, and what other visitors thought.',
+    'Opus – Let’s Talk Art recognizes paintings, sculpture and objects from a photo, then shows you the story behind them, where to see more, and what other visitors thought.',
   email: 'hello@opus-mobile.com',
 };
 
