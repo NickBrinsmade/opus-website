@@ -49,9 +49,18 @@ Set `POSTHOG_KEY` in `src/lib/site.ts` to send page views, reading depth (25/50/
 sections reached, CTA views/clicks and sign-ups to PostHog. Without a key the events only
 collect in `window.__opus.events`.
 
-## Custom domain (opus-mobile.com)
+## Custom domain (opusart.app)
 
-1. Cloudflare DNS: four `A` records on `@` → 185.199.108.153, 185.199.109.153,
-   185.199.110.153, 185.199.111.153 (DNS only, grey cloud), and `CNAME www` → `nickbrinsmade.github.io`.
-2. Repo Settings → Pages → Custom domain: `opus-mobile.com`, then Enforce HTTPS.
-3. Repo Settings → Variables: `SITE_URL=https://opus-mobile.com`, `SITE_BASE=/`. Re-run the deploy.
+The site is served at opusart.app, but not by GitHub directly: opusart.app is the Cloudflare
+Pages project `opus-app` (the web app, repo opus-frontend), whose edge function serves this site
+to signed-out visitors on `/` and on its own paths (guides, privacy, …), fetched from GitHub Pages
+at `site.opusart.app`. See opus-frontend/WEB_LAUNCH.md.
+
+1. Cloudflare DNS (opusart.app zone): `CNAME site` → `nickbrinsmade.github.io` (DNS only, grey cloud).
+2. Repo Settings → Pages → Custom domain: `site.opusart.app`, then Enforce HTTPS.
+3. Repo Settings → Variables: `SITE_URL=https://opusart.app` (the public address, used for canonical
+   links and sitemaps), `SITE_BASE=/`. Re-run the deploy.
+4. The old domain, opus-mobile.com (and www), 301-redirects page for page to opusart.app through a
+   Cloudflare Redirect Rule on the opus-mobile.com zone. `go.opus-mobile.com` (share links, served by
+   the Fly worker) and `mail.opus-mobile.com` (email) are left alone. The site's contact address
+   stays hello@opus-mobile.com.

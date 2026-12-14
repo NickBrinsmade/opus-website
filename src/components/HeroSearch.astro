@@ -1,7 +1,7 @@
 ---
 // Homepage search box: searches the live catalogue from the browser with the same public
 // key the app ships (row-level security decides what it can read). Results link to
-// go.opus-mobile.com share pages, which open the app when it's installed.
+// this site's public pages (opusart.app/work/<id> …), which are the app itself.
 // Calls the app's own RPCs: search_artists_by_text, search_institutions_by_text,
 // search_works_by_text; ranks works roughly like the app (title match tier, then fame).
 import { SUPABASE_URL, SUPABASE_KEY } from '../lib/site';
@@ -19,7 +19,8 @@ import { SUPABASE_URL, SUPABASE_KEY } from '../lib/site';
 
 <script>
   type Hit = { href: string; title: string; sub: string; img?: string | null; kind: string };
-  const SHARE = 'https://go.opus-mobile.com';
+  // Public pages on this site (opusart.app/work/<id> …); the edge adds the slug.
+  const SHARE = '';
   const fold = (v: unknown) => String(v ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const bare = (v: unknown) => fold(v).replace(/^(the|a|an|la|le|les|el|il|lo) /, '');
   const esc = (v: unknown) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);

@@ -10,7 +10,7 @@ const data = JSON.parse(await readFile(new URL('src/data/top10.json', root), 'ut
 const outDir = new URL('public/img/top10/', root);
 await mkdir(outDir, { recursive: true });
 const force = process.argv.includes('--force');
-const UA = 'OpusSiteBuild/1.0 (https://opus-mobile.com)';
+const UA = 'OpusSiteBuild/1.0 (https://opusart.app)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function exists(u) { try { await access(u); return true; } catch { return false; } }

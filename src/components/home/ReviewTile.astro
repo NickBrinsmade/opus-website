@@ -1,12 +1,12 @@
 ---
 // A review in the "Top reviews" rail: the work it's about, stars, the review text
 // (plain text, excerpted), who wrote it, and its likes and replies. Links to the review's
-// share page, where people can read it (and the replies) in the app.
+// page in the web app (same site), where people can read it and the replies.
 import type { ReviewCard } from '../../lib/homeFeed';
 import { reviewsLabel } from '../../lib/homeFeed';
 interface Props { r: ReviewCard; i: number }
 const { r, i } = Astro.props;
-const href = `https://go.opus-mobile.com/review/${r.id}`;
+const href = `/reviews/${r.id}`;
 const text = r.text.length > 300 ? `${r.text.slice(0, 300).replace(/\s+\S*$/, '')}…` : r.text;
 ---
 <li style={`--i:${i}`}>

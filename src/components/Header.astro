@@ -8,6 +8,8 @@ import { url } from '../lib/site';
     <nav aria-label="Main">
       <a href={url('/#how')}>How it works</a>
       <a href={url('/guides/')}>Guides</a>
+      <a class="signin" href="/login" data-cta="header-signin">Sign in</a>
+      <a href="/login?mode=signup" data-cta="header-signup">Create account</a>
       <a class="btn btn-gilt sm" href={url('/access/?src=header')} data-cta="header">Download</a>
     </nav>
   </div>
@@ -27,6 +29,6 @@ import { url } from '../lib/site';
   .sm { min-height: 36px; padding: 0 16px; font-size: 14px; }
   @media (max-width: 640px) {
     nav a:not(.btn) { display: none; }
-    nav a[href$='/guides/'] { display: inline; }
+    nav a[href$='/guides/'], nav a.signin { display: inline; }
   }
 </style>

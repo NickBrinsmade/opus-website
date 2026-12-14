@@ -21,8 +21,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # Repo variables. Until opus-mobile.com points at GitHub Pages, leave
-      # them unset and the site builds for nickbrinsmade.github.io/opus-website/.
+      # Repo variables: SITE_URL=https://opusart.app, SITE_BASE=/. Unset, the
+      # site builds for nickbrinsmade.github.io/opus-website/.
       SITE_URL: ${{ vars.SITE_URL || 'https://nickbrinsmade.github.io' }}
       SITE_BASE: ${{ vars.SITE_BASE || '/opus-website' }}
     steps:

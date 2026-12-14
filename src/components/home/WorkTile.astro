@@ -1,12 +1,13 @@
 ---
 // A work in a homepage rail (Masterpieces, Popular): the art with a review-count badge,
 // title, artist and museum, a one-line teaser from its best review, and a "Read N
-// reviews" call to action. Links to the work's share page (opens the app if installed).
+// reviews" call to action. Links to the work's public page on this site (opusart.app/work/<id>;
+// the edge adds the readable slug), which is the app for signed-in visitors.
 import type { WorkCard } from '../../lib/homeFeed';
 import { reviewsLabel } from '../../lib/homeFeed';
 interface Props { w: WorkCard; i: number }
 const { w, i } = Astro.props;
-const href = `https://go.opus-mobile.com/work/${w.id}`;
+const href = `/work/${w.id}`;
 ---
 <li style={`--i:${i}`}>
   <a class="wt" href={href} data-cta="home-work">

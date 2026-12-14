@@ -4,7 +4,8 @@
 import type { ArtistCard, MuseumCard } from '../../lib/homeFeed';
 interface Props { artists?: ArtistCard[]; museums?: MuseumCard[] }
 const { artists = [], museums = [] } = Astro.props;
-const SHARE = 'https://go.opus-mobile.com';
+// Public pages on this site (opusart.app/artist/<id>, /museum/<id>).
+const SHARE = '';
 ---
 {artists.map((a, i) => (
   <li style={`--i:${i}`}>
