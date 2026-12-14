@@ -9,11 +9,22 @@ import { url } from '../lib/site';
       <a href={url('/#how')}>How it works</a>
       <a href={url('/guides/')}>Guides</a>
       <a class="signin" href="/login" data-cta="header-signin">Sign in</a>
-      <a href="/login?mode=signup" data-cta="header-signup">Create account</a>
+      <a class="signup" href="/login?mode=signup" data-cta="header-signup">Create account</a>
       <a class="btn btn-gilt sm" href={url('/access/?src=header')} data-cta="header">Download</a>
     </nav>
   </div>
 </header>
+<script is:inline>
+  // Signed in to the web app (cookie set by the app on opusart.app): the
+  // header offers the app instead of Sign in / Create account. "/" is the
+  // app for signed-in visitors.
+  if (/(?:^|;\s*)opus_member=1(?:;|$)/.test(document.cookie)) {
+    var s = document.querySelector('.site-header a.signin');
+    if (s) { s.textContent = 'Open Opus'; s.setAttribute('href', '/'); s.setAttribute('data-cta', 'header-open-app'); }
+    var u = document.querySelector('.site-header a.signup');
+    if (u) u.remove();
+  }
+</script>
 <style>
   .site-header {
     position: sticky; top: 0; z-index: 40;
