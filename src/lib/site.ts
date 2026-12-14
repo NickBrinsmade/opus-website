@@ -15,7 +15,7 @@ export const SITE = {
   tagline: 'What’s worth seeing?',
   description:
     'Opus – Let’s Talk Art recognizes paintings, sculpture and objects from a photo, then shows you the story behind them, where to see more, and what other visitors thought.',
-  email: 'hello@opus-mobile.com',
+  email: 'hello@opusart.app',
 };
 
 // Public TestFlight link: iPhone testers join directly, no waitlist.

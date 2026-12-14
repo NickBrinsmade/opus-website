@@ -63,4 +63,4 @@ at `site.opusart.app`. See opus-frontend/WEB_LAUNCH.md.
 4. The old domain, opus-mobile.com (and www), 301-redirects page for page to opusart.app through a
    Cloudflare Redirect Rule on the opus-mobile.com zone. `go.opus-mobile.com` (share links, served by
    the Fly worker) and `mail.opus-mobile.com` (email) are left alone. The site's contact address
-   stays hello@opus-mobile.com.
+   stays hello@opusart.app.
