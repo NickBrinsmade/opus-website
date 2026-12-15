@@ -8,6 +8,8 @@
 //   cta_click      {placement}                a CTA link was clicked
 //   access_submit  {placement, platform}      sent from access-form.ts (Android only)
 //   testflight_click {placement}              the iPhone TestFlight link, from access-form.ts
+//   search         {q, surface, results}      homepage search box, once typing pauses (HeroSearch.astro);
+//                                             the web app sends the same event for signed-out visitors
 //
 // With a PostHog key set in lib/site.ts they go to PostHog; without one
 // they only collect in window.__opus.events (handy while testing).

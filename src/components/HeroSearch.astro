@@ -18,6 +18,7 @@ import { SUPABASE_URL, SUPABASE_KEY } from '../lib/site';
 </div>
 
 <script>
+  import { track } from '../scripts/track';
   type Hit = { href: string; title: string; sub: string; img?: string | null; kind: string };
   // Public pages on this site (opusart.app/work/<id> …); the edge adds the slug.
   const SHARE = '';
@@ -33,6 +34,10 @@ import { SUPABASE_URL, SUPABASE_KEY } from '../lib/site';
     let seq = 0;
     let timer = 0;
     let active = -1;
+    // Analytics: a query counts once typing has paused (1.5 s), so "m", "mo",
+    // "mon" aren't three searches; opening a result is the existing cta_click.
+    let trackTimer = 0;
+    let lastTracked = '';
 
     // Phones: the full placeholder is cut off mid-phrase, so use the short one; when the field
     // is focused, lift it to just under the sticky header and end the results list above the
@@ -205,7 +210,15 @@ import { SUPABASE_URL, SUPABASE_KEY } from '../lib/site';
         open(true);
         try {
           const r = await search(q);
-          if (my === seq) render(q, r);
+          if (my === seq) {
+            render(q, r);
+            clearTimeout(trackTimer);
+            trackTimer = window.setTimeout(() => {
+              if (my !== seq || q.toLowerCase() === lastTracked) return;
+              lastTracked = q.toLowerCase();
+              track('search', { q, surface: 'home', results: r.artists.length + r.museums.length + r.works.length });
+            }, 1500);
+          }
         } catch {
           if (my === seq) panel.innerHTML = '<p class="empty">Search isn’t available right now.</p>';
         }

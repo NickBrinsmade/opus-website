@@ -32,8 +32,9 @@ export const POSTHOG_KEY = 'phc_mGg42sg8ZKb28gmhbpqc75xAgU8rXoAs3sRQhwsGD6bb';
 export const POSTHOG_HOST = 'https://us.i.posthog.com';
 
 // Cloudflare Web Analytics beacon token (public by design). Empty = off.
-// The DNS records are DNS-only, so Cloudflare can't auto-inject it.
-export const CF_BEACON_TOKEN = 'd3e3df51a48e4afca776045553ca8332';
+// The opusart.app Web Analytics site; the app page carries the same token
+// (opus-frontend/scripts/add-web-analytics.mjs). Not auto-injected.
+export const CF_BEACON_TOKEN = '9fe79d5c59a84d7abc42fa31e1ecd5d3';
 
 export const CATEGORIES: Record<string, string> = {
   recognition: 'Recognizing art',
