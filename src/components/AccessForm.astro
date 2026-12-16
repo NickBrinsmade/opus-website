@@ -1,24 +1,31 @@
 ---
 // One request-access form. `placement` names where on the page it sits, so
 // signups can be credited to a spot (hero, guide-inline, guide-end, ...).
-// Picking iPhone swaps the email field for the public TestFlight link;
-// only Android needs a waitlist.
+// iPhone is picked by default (most visitors), so the public TestFlight
+// link shows straight away; picking Android swaps in the email waitlist.
+// On a computer the TestFlight link alone is a dead end, so wide screens
+// with a mouse also get a QR code to scan with the iPhone (2026-12-16:
+// visitors were clicking Join on TestFlight from desktop and stopping).
 import { TESTFLIGHT_URL } from '../lib/site';
 interface Props { placement: string; tone?: 'light' | 'dark'; button?: string }
 const { placement, tone = 'light', button = 'Request access' } = Astro.props;
 const id = `f-${placement}`;
 ---
-<form class:list={['access', tone]} data-access-form data-placement={placement} data-cta={placement} novalidate>
+<form class:list={['access', 'ios', tone]} data-access-form data-placement={placement} data-cta={placement} novalidate>
   <div class="row">
     <label class="sr-only" for={`${id}-email`}>Email</label>
     <input id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
     <fieldset class="seg">
       <legend class="sr-only">Your phone</legend>
-      <label><input type="radio" name="platform" value="ios" /><span>iPhone</span></label>
+      <label><input type="radio" name="platform" value="ios" checked /><span>iPhone</span></label>
       <label><input type="radio" name="platform" value="android" /><span>Android</span></label>
     </fieldset>
     <button class="btn btn-gilt" type="submit">{button}</button>
     <a class="btn btn-gilt tf" href={TESTFLIGHT_URL} target="_blank" rel="noopener" data-testflight>Join on TestFlight</a>
+  </div>
+  <div class="qr">
+    <img src={`${import.meta.env.BASE_URL}img/testflight-qr.svg`} width="104" height="104" alt="QR code for the Opus TestFlight link" loading="lazy" />
+    <p>On a computer? Point your iPhone’s camera at this code to open the TestFlight link there.</p>
   </div>
   <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
   <p class="status" data-status role="status" aria-live="polite"></p>
@@ -58,5 +65,10 @@ const id = `f-${placement}`;
   .ios input[type=email], .ios button[type=submit], .ios .fine:not(.tf-fine), .ios .status { display: none; }
   .ios .tf { display: inline-flex; }
   .ios .tf-fine { display: block; }
+  .qr { display: none; align-items: center; gap: 14px; margin: 14px 4px 0; }
+  .qr img { flex: none; width: 104px; height: 104px; border-radius: 8px; background: #fff; padding: 4px; }
+  .qr p { margin: 0; font-size: 14px; color: var(--ink-2); max-width: 26em; }
+  .dark .qr p { color: rgba(255, 255, 255, 0.75); }
+  @media (hover: hover) and (pointer: fine) and (min-width: 761px) { .ios .qr { display: flex; } }
   @media (max-width: 520px) { .seg { flex: 1 1 auto; } .seg label { flex: 1; text-align: center; } .row .btn { flex: 1 1 100%; } }
 </style>

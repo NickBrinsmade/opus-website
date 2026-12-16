@@ -28,8 +28,9 @@ const screens = [
     <Mosaic rows={5} />
     <div class="hero-in">
       <h1>Get the beta.</h1>
-      <p class="lede">Opus is free. Join the TestFlight link or enter your Google Play email address and we’ll give you access.</p>
+      <p class="lede">Opus is free. On iPhone, join through TestFlight in one tap. On Android, leave your Google Play email and we’ll send you an invite.</p>
       <AccessForm placement="access-page" tone="dark" />
+      <p class="web">No phone handy? <a href="/login?mode=signup" data-cta="access-web-signup">Use Opus in your browser →</a></p>
     </div>
   </section>
 
@@ -57,6 +58,8 @@ const screens = [
   h1 { font: 500 clamp(48px, 7vw, 96px)/1 var(--display); letter-spacing: -0.02em; margin: 0 0 18px; color: #fff; }
   .lede { font-size: 19px; color: #e4d8cc; margin: 0 0 28px; max-width: 32em; }
   .hero-in :global(.access) { margin: 0 auto; text-align: left; }
+  .web { margin: 22px 0 0; font-size: 15px; color: #e4d8cc; }
+  .web a { color: #fff; font-weight: 600; }
 
   .shot { margin: 0; width: 220px; }
   .shot figcaption { margin-top: 14px; font: 500 15px/1.35 var(--sans); color: var(--ink-2); }

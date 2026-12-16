@@ -9,7 +9,9 @@ import { url } from '../lib/site';
       <a href={url('/#how')}>How it works</a>
       <a href={url('/guides/')}>Guides</a>
       <a class="signin" href="/login" data-cta="header-signin">Sign in</a>
-      <a class="signup" href="/login?mode=signup" data-cta="header-signup">Create account</a>
+      <!-- One main action. "Create account" used to sit here too; visitors
+           bounced between it, Sign in and Download (2026-12-16). Accounts
+           are still a click away: the sign-in page and /access/. -->
       <a class="btn btn-gilt sm" href={url('/access/?src=header')} data-cta="header">Download</a>
     </nav>
   </div>

@@ -46,14 +46,20 @@
     el.querySelector('.skip').addEventListener('click', end);
     // A tap anywhere closes the intro. A tap where the page's search box sits (it is laid out under
     // the overlay, and the film ends on it) also focuses it; focusing inside the tap is what lets iOS
-    // open the keyboard.
+    // open the keyboard. A tap on a link or button under the overlay (Download, Sign in, …) also
+    // goes through to it, so the visitor's first click isn't lost to the intro (2026-12-16).
     el.addEventListener('click', function (e) {
       if (e.target.closest && e.target.closest('.skip')) return;
       end();
       var input = document.querySelector('[data-hero-search] input');
-      if (!input) return;
-      var r = (input.closest('.box') || input).getBoundingClientRect();
-      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top - 8 && e.clientY <= r.bottom + 8) input.focus();
+      if (input) {
+        var r = (input.closest('.box') || input).getBoundingClientRect();
+        if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top - 8 && e.clientY <= r.bottom + 8) { input.focus(); return; }
+      }
+      // end() set pointer-events: none on the overlay, so this finds what is underneath.
+      var under = document.elementFromPoint(e.clientX, e.clientY);
+      var hit = under && under.closest && under.closest('a[href], button');
+      if (hit && !el.contains(hit)) hit.click();
     });
     ['wheel', 'touchmove', 'keydown'].forEach(function (t) { addEventListener(t, end, { passive: true }); });
     // Safari refuses even a muted inline video when Low Power Mode or "Auto-Play Video Previews"
