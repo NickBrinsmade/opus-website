@@ -13,7 +13,7 @@ import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal
 import baloo800 from '@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE, url, POSTHOG_KEY, POSTHOG_HOST, CF_BEACON_TOKEN } from '../lib/site';
+import { SITE, url, CF_BEACON_TOKEN } from '../lib/site';
 
 interface Props {
   title: string;
@@ -64,8 +64,8 @@ const org = {
   {!image && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Opus: What’s worth seeing? A search box over a wall of famous paintings." /></>}
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={JSON.stringify([org, ...jsonLd])} />
-  <script is:inline define:vars={{ POSTHOG_KEY, POSTHOG_HOST }}>
-    window.__opus = { events: [], key: POSTHOG_KEY, host: POSTHOG_HOST };
+  <script is:inline>
+    window.__opus = { events: [] };
   </script>
   {CF_BEACON_TOKEN && !import.meta.env.DEV && (
     <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })}></script>
