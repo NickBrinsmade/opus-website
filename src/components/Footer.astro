@@ -30,12 +30,19 @@ const year = new Date().getFullYear();
         <li><a href={`mailto:${SITE.email}`}>Contact</a></li>
       </ul>
     </div>
+    <div>
+      <p class="label">Follow</p>
+      <ul>
+        <li><a href={SITE.instagram} rel="me noopener" target="_blank">Instagram</a></li>
+        <li><a href={SITE.reddit} rel="me noopener" target="_blank">Reddit</a></li>
+      </ul>
+    </div>
   </div>
   <div class="wrap legal">© {year} Opus. Artwork images are public domain or shown with credit. Intro illustration: <a href="https://www.vecteezy.com/free-png/application">Application PNGs by Vecteezy</a></div>
 </footer>
 <style>
   .site-footer { padding: 56px 0 28px; margin-top: 96px; border-top: 1px solid var(--rule); background: var(--paper); }
-  .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+  .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 0.8fr; gap: 40px; }
   .brand p { font: 500 22px/1.25 var(--display); color: var(--ink); max-width: 18em; margin: 16px 0 22px; }
   .label { font: 600 15px/1 var(--sans); color: var(--ink); margin: 8px 0 16px; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }

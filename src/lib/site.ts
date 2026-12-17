@@ -16,6 +16,8 @@ export const SITE = {
   description:
     'Opus – Let’s Talk Art recognizes paintings, sculpture and objects from a photo, then shows you the story behind them, where to see more, and what other visitors thought.',
   email: 'hello@opusart.app',
+  instagram: 'https://www.instagram.com/opus.art.app/',
+  reddit: 'https://www.reddit.com/r/OpusArtApp/',
 };
 
 // Public TestFlight link: iPhone testers join directly, no waitlist.
