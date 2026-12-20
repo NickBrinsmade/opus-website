@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+---
+<Base title="Terms of use" description="The rules for using Opus: what you can post, how reporting and blocking work, and what happens to content that breaks the rules.">
+  <article class="measure policy">
+    <h1 class="display">Terms of use</h1>
+    <p class="updated">Opus app and opusart.app · Last updated December 17, 2026</p>
+
+    <p>These terms cover the Opus app for iPhone and Android and the opusart.app website. Opus is made by Nick Brinsmade. By creating an account or using Opus you agree to them. Questions go to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+    <h2>Your account</h2>
+    <p>You need to be at least 13 to use Opus. Keep your password to yourself; you’re responsible for what’s posted from your account. One person per account, and don’t pretend to be someone else.</p>
+
+    <h2>What you post</h2>
+    <p>Your reviews, ratings, replies, photos, collections and the works you add stay yours. By posting them you let Opus show them in the app, on opusart.app and on share links, for as long as they’re on Opus. Delete something and it’s gone from Opus. Only post photos you took yourself or have the right to share.</p>
+
+    <h2 id="rules">Community rules</h2>
+    <p>Opus has <strong>no tolerance for objectionable content or abusive users</strong>. Don’t post or send:</p>
+    <ul>
+      <li>harassment, bullying, threats, or anything that encourages someone to hurt themselves;</li>
+      <li>hate speech or slurs aimed at people for their race, ethnicity, religion, nationality, disability, sex, gender identity or sexual orientation;</li>
+      <li>sexually explicit material, or anything sexualizing minors;</li>
+      <li>graphic violence posted to shock;</li>
+      <li>spam, scams, advertising, or links to malware;</li>
+      <li>other people’s private information;</li>
+      <li>anything illegal, or that infringes someone else’s rights.</li>
+    </ul>
+    <p>Art itself is fine: discussing nudes, violent subjects or difficult history in a work is what reviews are for. The rules are about how you treat people.</p>
+
+    <h2 id="reporting">Reporting and blocking</h2>
+    <p>Every review, reply, review photo, collection and profile has a <strong>Report</strong> option in its <strong>⋯</strong> menu. Reports go straight to us, and we review every one within 24 hours. You can also <strong>Block</strong> any account from the same menu or their profile: you’ll stop seeing each other’s reviews, replies and collections, follows between you end, and they can’t reply to you or follow you. Unblock any time from <strong>Profile → Blocked accounts</strong>.</p>
+    <p>Opus also screens posts automatically for slurs and abusive language and won’t publish them.</p>
+
+    <h2>What we do about it</h2>
+    <p>When content breaks these rules we remove it. Accounts that post it, or that harass people, are banned: their posts disappear from Opus and they can’t post again. We may act on content we find ourselves, not only on reports.</p>
+
+    <h2>Artwork images</h2>
+    <p>Artwork images and information on Opus come from museums, Wikimedia Commons, Wikidata and other public sources, and from Opus users. Rights in each artwork and photo belong to their owners. If you own rights in something on Opus and want it changed or removed, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+    <h2>Using Opus fairly</h2>
+    <p>Don’t scrape or copy Opus in bulk, try to break into accounts or our systems, or use Opus to build a competing service.</p>
+
+    <h2>No guarantees</h2>
+    <p>Opus is provided as it is. We work to keep it accurate and running, but artwork identifications, museum details, opening hours and exhibition dates can be wrong or out of date; check with the museum before you travel. To the extent the law allows, Opus isn’t liable for losses that come from using it.</p>
+
+    <h2>Ending your account</h2>
+    <p>You can delete your account any time in <strong>Profile → Delete account</strong>; see the <a href="/app-privacy#delete">privacy policy</a> for what that removes. We can suspend or close accounts that break these terms.</p>
+
+    <h2>App stores</h2>
+    <p>If you got Opus from Apple’s App Store, Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">standard end-user license agreement</a> also applies, and these terms are between you and Opus, not Apple. Apple has no obligation to support or maintain Opus.</p>
+
+    <h2>Changes</h2>
+    <p>If we change these terms we’ll update the date above, and tell you in the app if the change is significant. Keep using Opus after that and the new terms apply.</p>
+
+    <p>Also see the <a href="/app-privacy">app privacy policy</a>.</p>
+  </article>
+</Base>
+<style>
+  .policy { padding-top: 64px; }
+  h1 { font-size: clamp(40px, 6vw, 64px); margin: 0 0 8px; color: #fff; }
+  .updated { color: var(--ink-3); font-size: 14px; margin: 0 0 32px; }
+  h2 { font: 500 28px/1.2 var(--display); margin: 40px 0 10px; color: #fff; }
+  p, li { color: var(--ink-2); }
+  li { margin-bottom: 6px; }
+  strong { color: var(--ink); font-weight: 600; }
+</style>
