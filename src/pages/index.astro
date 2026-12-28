@@ -57,11 +57,6 @@ const appLd = {
     <div class="hero-in">
       <h1>Conversation around art.</h1>
       <HeroSearch />
-      <div class="chips">
-        <span><i aria-hidden="true">📷</i> Snap a painting, get its name</span>
-        <span><i aria-hidden="true">🏛</i> What’s on at {STATS.museums} museums</span>
-        <span><i aria-hidden="true">★</i> Ratings from people who went</span>
-      </div>
     </div>
   </section>
 
@@ -113,9 +108,6 @@ const appLd = {
   .hero { position: relative; z-index: 3; min-height: 560px; height: 82vh; max-height: 820px; display: grid; place-items: center; margin-top: -1px; }
   .hero-in { position: relative; z-index: 2; width: min(720px, 90vw); text-align: center; display: flex; flex-direction: column; align-items: center; }
   h1 { font: 500 clamp(48px, 7vw, 96px)/1 var(--display); letter-spacing: -0.02em; margin: 0 0 30px; color: #fff; }
-  .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; width: 100%; }
-  .chips span { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 12px; font-size: 14px; text-align: left; color: #d8d0c8; }
-  .chips i { font-style: normal; margin-right: 6px; }
 
 
   .faq { max-width: var(--wrap); margin: 88px auto 0; padding: 0 20px; }
@@ -129,6 +121,5 @@ const appLd = {
   }
   @media (max-width: 520px) {
     .hero { min-height: 520px; height: auto; padding: 80px 0 60px; }
-    .chips { grid-template-columns: 1fr; }
   }
 </style>
