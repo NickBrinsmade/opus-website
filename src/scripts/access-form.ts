@@ -1,5 +1,5 @@
 // Every <form data-access-form> on the page posts to the request_access RPC.
-// iPhone doesn't: choosing it toggles .ios, which shows the TestFlight link.
+// iPhone doesn't: choosing it toggles .ios, which shows the App Store link.
 // The RPC answers the same way for new and repeat emails, so the form never
 // reveals who is already on the list.
 import { SUPABASE_URL, SUPABASE_KEY } from '../lib/site';
@@ -26,7 +26,7 @@ async function submit(form: HTMLFormElement) {
 
   if (data.get('website')) return; // honeypot: bots fill every field
   if (!EMAIL.test(email)) return show(status, 'error', 'That email doesn’t look right.');
-  if (platform === 'ios') return; // the TestFlight link replaces the submit button
+  if (platform === 'ios') return; // the App Store link replaces the submit button
   if (platform !== 'android') return show(status, 'error', 'Pick iPhone or Android so we send the right invite.');
 
   button.disabled = true;
@@ -57,7 +57,9 @@ document.querySelectorAll<HTMLFormElement>('form[data-access-form]').forEach((fo
   form.addEventListener('change', () => {
     form.classList.toggle('ios', new FormData(form).get('platform') === 'ios');
   });
-  form.querySelector('[data-testflight]')?.addEventListener('click', () => {
+  // Named testflight_click because the server only accepts known event names
+  // (log_activity). App Store clicks since 2026-12-29.
+  form.querySelector('[data-app-store]')?.addEventListener('click', () => {
     track('testflight_click', { placement: form.dataset.placement });
   });
 });

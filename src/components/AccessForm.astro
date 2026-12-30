@@ -1,12 +1,11 @@
 ---
 // One request-access form. `placement` names where on the page it sits, so
 // signups can be credited to a spot (hero, guide-inline, guide-end, ...).
-// iPhone is picked by default (most visitors), so the public TestFlight
-// link shows straight away; picking Android swaps in the email waitlist.
-// On a computer the TestFlight link alone is a dead end, so wide screens
-// with a mouse also get a QR code to scan with the iPhone (2026-12-16:
-// visitors were clicking Join on TestFlight from desktop and stopping).
-import { TESTFLIGHT_URL } from '../lib/site';
+// iPhone is picked by default (most visitors), so the App Store link shows
+// straight away; picking Android swaps in the email waitlist. On a computer
+// the App Store link alone is a dead end, so wide screens with a mouse also
+// get a QR code to scan with the iPhone.
+import { APP_STORE_URL } from '../lib/site';
 interface Props { placement: string; tone?: 'light' | 'dark'; button?: string }
 const { placement, tone = 'light', button = 'Request access' } = Astro.props;
 const id = `f-${placement}`;
@@ -21,16 +20,16 @@ const id = `f-${placement}`;
       <label><input type="radio" name="platform" value="android" /><span>Android</span></label>
     </fieldset>
     <button class="btn btn-gilt" type="submit">{button}</button>
-    <a class="btn btn-gilt tf" href={TESTFLIGHT_URL} target="_blank" rel="noopener" data-testflight>Join on TestFlight</a>
+    <a class="btn btn-gilt store" href={APP_STORE_URL} target="_blank" rel="noopener" data-app-store>Download on the App Store</a>
   </div>
   <div class="qr">
-    <img src={`${import.meta.env.BASE_URL}img/testflight-qr.svg`} width="104" height="104" alt="QR code for the Opus TestFlight link" loading="lazy" />
-    <p>On a computer? Point your iPhone’s camera at this code to open the TestFlight link there.</p>
+    <img src={`${import.meta.env.BASE_URL}img/appstore-qr.svg`} width="104" height="104" alt="QR code for Opus on the App Store" loading="lazy" />
+    <p>On a computer? Point your iPhone’s camera at this code to get Opus there.</p>
   </div>
   <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
   <p class="status" data-status role="status" aria-live="polite"></p>
-  <p class="fine">Free during testing. We only email you about your invite. <a href={`${import.meta.env.BASE_URL}privacy/`}>Privacy</a></p>
-  <p class="fine tf-fine">Free during testing. Install Apple’s free TestFlight app, then open the link on your iPhone.</p>
+  <p class="fine">Opus is free. We only email you about your invite. <a href={`${import.meta.env.BASE_URL}privacy/`}>Privacy</a></p>
+  <p class="fine store-fine">Free, with no ads.</p>
 </form>
 <style>
   .access { width: 100%; max-width: 620px; }
@@ -61,10 +60,10 @@ const id = `f-${placement}`;
   .fine { margin: 10px 4px 0; font-size: 13px; color: var(--ink-3); }
   .dark .fine { color: rgba(255, 255, 255, 0.6); }
   .done .row, .done .fine { display: none; }
-  .tf, .tf-fine { display: none; }
-  .ios input[type=email], .ios button[type=submit], .ios .fine:not(.tf-fine), .ios .status { display: none; }
-  .ios .tf { display: inline-flex; }
-  .ios .tf-fine { display: block; }
+  .store, .store-fine { display: none; }
+  .ios input[type=email], .ios button[type=submit], .ios .fine:not(.store-fine), .ios .status { display: none; }
+  .ios .store { display: inline-flex; }
+  .ios .store-fine { display: block; }
   .qr { display: none; align-items: center; gap: 14px; margin: 14px 4px 0; }
   .qr img { flex: none; width: 104px; height: 104px; border-radius: 8px; background: #fff; padding: 4px; }
   .qr p { margin: 0; font-size: 14px; color: var(--ink-2); max-width: 26em; }

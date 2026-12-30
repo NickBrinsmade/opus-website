@@ -10,7 +10,7 @@ export const STATS = {
 
 export const SITE = {
   name: 'Opus',
-  /** The app's full name, as on TestFlight and the stores. Leads the homepage title and description. */
+  /** The app's full name, as on the stores. Leads the homepage title and description. */
   fullName: 'Opus – Let’s Talk Art',
   tagline: 'What’s worth seeing?',
   description:
@@ -20,9 +20,9 @@ export const SITE = {
   reddit: 'https://www.reddit.com/r/OpusArtApp/',
 };
 
-// Public TestFlight link: iPhone testers join directly, no waitlist.
+// The public App Store listing (live since 2026-12-29).
 // Android still goes through the request-access form (Play Console tester list).
-export const TESTFLIGHT_URL = 'https://testflight.apple.com/join/jTr2UAW2';
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6816753663';
 
 // Publishable key: the same one the app ships with. Row-level security
 // decides what it can do. Never put a secret key in this public repo.
@@ -57,7 +57,7 @@ export const AUDIENCES: Record<string, { heading: string; body: string; sticky: 
   },
   students: {
     heading: 'Identify any artwork from a photo.',
-    body: 'Opus recognizes paintings and sculpture from a photo and tells you who made them and where they hang. Free during testing.',
+    body: 'Opus recognizes paintings and sculpture from a photo and tells you who made them and where they hang. It’s free.',
     sticky: 'Identify art from a photo',
   },
   families: {

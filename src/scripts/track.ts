@@ -10,7 +10,7 @@
 //   cta_view         {placement}              a CTA was at least half on screen
 //   cta_click        {placement}              a CTA link was clicked
 //   access_submit    {placement, platform}    from access-form.ts (Android only)
-//   testflight_click {placement}              the iPhone TestFlight link, from access-form.ts
+//   testflight_click {placement}              the iPhone App Store link (TestFlight before 2026-12-29), from access-form.ts
 //   search           {q, surface, results}    homepage search box, once typing pauses (HeroSearch.astro)
 //
 // One random device id per browser (localStorage "opus_anon_id", shared with

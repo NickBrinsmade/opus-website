@@ -1,7 +1,7 @@
 ---
-// Get the beta. Same dark ground and painting wall as the homepage, the form front and
-// centre, then the app itself: real screens from the beta in a row, and real reviews
-// testers wrote (public_home_feed, see src/lib/homeFeed.ts). No steps / stats / cards.
+// Download page. Same dark ground and painting wall as the homepage, the form front and
+// centre, then the app itself: real screens in a row, and real reviews
+// people wrote (public_home_feed, see src/lib/homeFeed.ts). No steps / stats / cards.
 import Base from '../layouts/Base.astro';
 import AccessForm from '../components/AccessForm.astro';
 import Mosaic from '../components/Mosaic.astro';
@@ -23,12 +23,12 @@ const screens = [
   { screen: 'badge', cap: 'Earn gear for your Curator.', alt: 'A new badge unlocking a sun hat for the Curator' },
 ];
 ---
-<Base title="Get the Opus beta" description="Opus is in testing on iPhone and Android. Join on iPhone through TestFlight today, or leave your email for an Android invite." theme="dark">
+<Base title="Download Opus" description="Download Opus free on the App Store for iPhone. On Android, leave your email for an invite." theme="dark">
   <section class="hero">
     <Mosaic rows={5} />
     <div class="hero-in">
-      <h1>Get the beta.</h1>
-      <p class="lede">Opus is free. On iPhone, join through TestFlight in one tap. On Android, leave your Google Play email and we’ll send you an invite.</p>
+      <h1>Download Opus.</h1>
+      <p class="lede">Opus is free. On iPhone, get it on the App Store. On Android, leave your Google Play email and we’ll send you an invite.</p>
       <AccessForm placement="access-page" tone="dark" />
       <p class="web">No phone handy? <a href="/login?mode=signup" data-cta="access-web-signup">Use Opus in your browser →</a></p>
     </div>
@@ -46,7 +46,7 @@ const screens = [
   </Rail>
 
   {feed.topReviews.length > 0 && (
-    <Rail title="Real logs written by our users" sub="Reviews written in the beta, liked and replied to by other testers.">
+    <Rail title="Real logs written by our users" sub="Reviews written in Opus, liked and replied to by other users.">
       {feed.topReviews.map((r, i) => <ReviewTile r={r} i={i} />)}
     </Rail>
   )}

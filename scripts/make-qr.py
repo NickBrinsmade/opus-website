@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Write a QR code for a URL as a small SVG (no dependencies).
 
-Used for the TestFlight QR on /access/ (desktop visitors scan it with their
-iPhone). Re-run if the TestFlight link changes:
+Used for the App Store QR on /access/ (desktop visitors scan it with their
+iPhone). Re-run if the App Store link changes:
 
-    python3 scripts/make-qr.py "https://testflight.apple.com/join/XXXX" public/img/testflight-qr.svg
+    python3 scripts/make-qr.py "https://apps.apple.com/app/id6816753663" public/img/appstore-qr.svg
 
 Byte mode, error correction M, smallest version that fits (1-10), best of
 the 8 masks by the standard penalty score. Follows the QR spec (ISO 18004);
