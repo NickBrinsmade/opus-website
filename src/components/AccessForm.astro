@@ -6,11 +6,11 @@
 // the App Store link alone is a dead end, so wide screens with a mouse also
 // get a QR code to scan with the iPhone.
 import { APP_STORE_URL } from '../lib/site';
-interface Props { placement: string; tone?: 'light' | 'dark'; button?: string }
-const { placement, tone = 'light', button = 'Request access' } = Astro.props;
+interface Props { placement: string; tone?: 'light' | 'dark'; button?: string; /** Download page: just the buttons and a centred QR code, no captions. */ bare?: boolean }
+const { placement, tone = 'light', button = 'Request access', bare = false } = Astro.props;
 const id = `f-${placement}`;
 ---
-<form class:list={['access', 'ios', tone]} data-access-form data-placement={placement} data-cta={placement} novalidate>
+<form class:list={['access', 'ios', tone, bare && 'bare']} data-access-form data-placement={placement} data-cta={placement} novalidate>
   <div class="row">
     <label class="sr-only" for={`${id}-email`}>Email</label>
     <input id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
@@ -24,12 +24,12 @@ const id = `f-${placement}`;
   </div>
   <div class="qr">
     <img src={`${import.meta.env.BASE_URL}img/appstore-qr.svg`} width="104" height="104" alt="QR code for Opus on the App Store" loading="lazy" />
-    <p>On a computer? Point your iPhone’s camera at this code to get Opus there.</p>
+    {!bare && <p>On a computer? Point your iPhone’s camera at this code to get Opus there.</p>}
   </div>
   <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
   <p class="status" data-status role="status" aria-live="polite"></p>
   <p class="fine">Opus is free. We only email you about your invite. <a href={`${import.meta.env.BASE_URL}privacy/`}>Privacy</a></p>
-  <p class="fine store-fine">Free, with no ads.</p>
+  {!bare && <p class="fine store-fine">Free, with no ads.</p>}
 </form>
 <style>
   .access { width: 100%; max-width: 620px; }
@@ -67,6 +67,8 @@ const id = `f-${placement}`;
   .qr { display: none; align-items: center; gap: 14px; margin: 14px 4px 0; }
   .qr img { flex: none; width: 104px; height: 104px; border-radius: 8px; background: #fff; padding: 4px; }
   .qr p { margin: 0; font-size: 14px; color: var(--ink-2); max-width: 26em; }
+  .bare .qr { justify-content: center; margin: 28px 0 0; }
+  .bare .qr img { width: 150px; height: 150px; }
   .dark .qr p { color: rgba(255, 255, 255, 0.75); }
   @media (hover: hover) and (pointer: fine) and (min-width: 761px) { .ios .qr { display: flex; } }
   @media (max-width: 520px) { .seg { flex: 1 1 auto; } .seg label { flex: 1; text-align: center; } .row .btn { flex: 1 1 100%; } }
